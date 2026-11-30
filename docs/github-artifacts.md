@@ -10,10 +10,13 @@ recordings, training histories, videos and failed development attempts. It also
 contains the original research and city ZIP bundles. Virtual environments,
 Python bytecode and operating-system metadata are excluded.
 
-Each numbered `.tar.gz` file is an independent archive. Download **all** data and
-results parts to restore the complete project. Their members are relative to the
-repository root. Internal absolute symlinks are stored as relative symlinks so
-they work on another computer. Source files are not changed during packaging.
+Each numbered `.tar.gz` file is an independent archive. Some large archives are
+uploaded as smaller `.part001`, `.part002` pieces to avoid transfer timeouts.
+Download **all** release assets to restore the complete project. The restore
+script verifies each asset, joins split archives, verifies the reconstructed
+archive and extracts it into the repository root. Internal absolute symlinks are
+stored as relative symlinks so they work on another computer. Source files are
+not changed during packaging.
 
 ## Download and restore
 
@@ -34,20 +37,15 @@ cd ../..
 Restore into a fresh clone, avoiding overwriting any newer local experiments:
 
 ```sh
-python3 - <<'PY'
-from pathlib import Path
-import tarfile
-
-for path in sorted(Path('build/github-download').glob('NeuroDrive-*.tar.gz')):
-    with tarfile.open(path) as archive:
-        archive.extractall('.', filter='data')
-PY
+python3 scripts/restore_github_artifacts.py --assets build/github-download
 ```
 
-Use Python 3.12 or later for the extraction filter. The manifest records a SHA256
-hash and size for every archived regular file and a target for every symlink.
-The two pre-existing ZIP bundles are optional conveniences when restoring the
-full numbered archive set.
+Use Python 3.12 or later for the extraction filter. Add `--verify-only` to check
+downloaded assets without extracting. The manifest records a SHA256 hash and size
+for every archived regular file, a target for every symlink and the pieces needed
+for each archive. Its copy in `docs/github-artifacts-manifest.json` also records
+the snapshot in Git. The two pre-existing ZIP bundles are optional conveniences
+when restoring the full numbered archive set.
 
 ## Research status
 
