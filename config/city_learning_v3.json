@@ -1,0 +1,24 @@
+{
+  "task": "Known Meridian city CNN adaptation",
+  "map": "XST",
+  "map_seed": 30,
+  "development_traffic_seed": 30,
+  "control_mode": "target-speed",
+  "inputs": [
+    "RGB",
+    "measured_speed",
+    "navigation_instruction"
+  ],
+  "outputs": [
+    "CNN steering",
+    "CNN desired speed"
+  ],
+  "throttle_brake": "clip(0.2 * (CNN desired speed - measured speed), -1, 1)",
+  "ego_expert_at_inference": false,
+  "emergency_override": false,
+  "training_data": "data/city-learning/v3 plus data/city-learning/supplement",
+  "training_interventions": "Training-only expert recovery; logged per decision. Never used at evaluation.",
+  "original_benchmark_eligible": false,
+  "validation_limit": "Only empty-city offline validation succeeded; traffic measured through closed-loop development trials.",
+  "claim_boundary": "Known-route and known-traffic adaptation; unseen-traffic generalization not established."
+}

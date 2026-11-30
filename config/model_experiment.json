@@ -1,0 +1,21 @@
+{
+  "name": "NeuroDrive research experiment 01",
+  "authorization": "User requested autonomous model preparation and training on 2026-11-27.",
+  "scope": "Offline normalized steering-command prediction from MetaDrive demonstrations; separate bounded closed-loop check.",
+  "collection_plan": "Twelve new expert episodes declared in scripts/collect_research.py; preserve all outcomes.",
+  "dataset_seed": 1729,
+  "route_split": "ceil(20% of routes) each for validation and test; remaining routes for training",
+  "training_seed": 42,
+  "neural_epochs_limit": 30,
+  "early_stopping_patience": 7,
+  "neural_optimizer": "AdamW, lr=0.001, weight_decay=0.0001",
+  "batch_size": 64,
+  "checkpoint_and_model_selection": "Lowest validation route-macro MAE",
+  "models": ["always_straight", "train_mean", "random_forest", "cnn_baseline", "cnn_augmented", "cnn_lstm"],
+  "controlled_iteration": "CNN baseline vs same CNN with horizontal-reflection augmentation only",
+  "temporal_history": "Five frames at 10 Hz, 0.4-second span; common prediction endpoints for every method",
+  "test_policy": "No test-guided tuning; report every declared model and closed-loop outcome.",
+  "closed_loop_speed_policy": "clip(0.15 * (20 - speed_kmh), -1, 1)",
+  "closed_loop_failure_criteria": "Collision, off-road, unexpected termination or 1200-step timeout",
+  "claim_boundaries": "No real-vehicle validation, learned braking, traffic safety or robust generalization claim. Single neural training seed."
+}

@@ -1,0 +1,12 @@
+{
+  "fixed_delta_seconds": 0.1,
+  "width": 160,
+  "height": 90,
+  "fov": 90.0,
+  "vehicle_blueprint": "vehicle.tesla.model3",
+  "spawn_index": 0,
+  "steps": 20,
+  "throttle": 0.2,
+  "steer": 0.0,
+  "sensor_timeout": 10.0
+}

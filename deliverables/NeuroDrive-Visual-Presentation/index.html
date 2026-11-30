@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050607">
+  <link rel="icon" href="data:,">
+  <title>NeuroDrive — A visual research presentation</title>
+  <link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<header class="masthead"><a href="#1" class="wordmark" aria-label="First slide">NEURO<span>DRIVE</span><i></i></a><span id="chapter">THE PROJECT</span><button id="overview-open" aria-label="Open slide overview">Contents <span>☷</span></button></header>
+<main id="deck">
+  <section class="slide cover active" data-title="NeuroDrive" data-chapter="The project">
+    <div class="cover-media"><video data-autoplay muted loop playsinline preload="metadata" poster="assets/success.jpg"><source src="assets/success.mp4" type="video/mp4"></video></div>
+    <div class="cover-copy"><p class="eyebrow">CSC 2611 · AI TOOLS</p><h1>NEURO<br><span>DRIVE</span></h1><p class="cover-sub">Classical and deep learning<br>for simulated driving</p><div class="cover-rule"></div><p class="caption">A visual research presentation<br>Recorded evidence through November 29, 2026</p></div>
+    <span class="media-label cover-label">ACTUAL CNN SIMULATION RECORDING</span>
+  </section>
+
+  <section class="slide" data-title="The prediction task" data-chapter="The project">
+    <div class="slide-heading"><p class="eyebrow">01 / THE QUESTION</p><h2>What steering command<br>does this image call for?</h2></div>
+    <div class="problem-layout"><figure class="problem-image"><img id="problem-image" alt="Actual held-out road-camera observation"><figcaption>Recorded RGB image · 160 × 90 pixels</figcaption></figure><div class="problem-output"><span class="mono muted">LEARNED STEERING</span><div class="huge lime" id="problem-value"></div><canvas id="problem-wheel" aria-label="Illustrative steering command dial"></canvas><p class="small">A normalized command between −1 and +1.<br>The dial illustrates the command, not wheel angle.</p></div></div>
+    <p class="bottom-note">The core experiment predicts an expert’s steering on held-out procedural routes. Simulator driving is a separate evaluation.</p>
+  </section>
+
+  <section class="slide" data-title="What we built" data-chapter="The project">
+    <div class="slide-heading"><p class="eyebrow">02 / THE RESEARCH JOURNEY</p><h2>A complete experiment,<br>then a harder driving problem</h2></div>
+    <div class="journey"><article><span class="step-no">01</span><h3>Simulation</h3><p>CARLA feasibility work.<br>MetaDrive runs on the Mac.</p><span class="state">Working environment</span></article><article><span class="step-no">02</span><h3>Data</h3><p>Expert camera recordings.<br>Verified labels and route splits.</p><span class="state">7,229 retained frames</span></article><article><span class="step-no">03</span><h3>Models</h3><p>Random Forest, CNN,<br>augmented CNN, CNN-LSTM.</p><span class="state">Four trained approaches</span></article><article><span class="step-no">04</span><h3>Driving</h3><p>Closed-loop steering tests<br>on empty held-out roads.</p><span class="state">Two of three CNN arrivals</span></article><article><span class="step-no">05</span><h3>City</h3><p>Intersections, side cameras<br>and moving light traffic.</p><span class="state amber">Generalization unresolved</span></article></div>
+    <p class="bottom-note">The city extension adds a map-guided route CNN and a learned traffic controller. Its results stay separate from the original comparison.</p>
+  </section>
+
+  <section class="slide" data-title="The recorded dataset" data-chapter="Data">
+    <div class="split-heading"><div><p class="eyebrow">03 / DATA WE ACTUALLY COLLECTED</p><h2>7,229 frames.<br><span class="muted">14 route identities.</span></h2></div><p class="side-copy">We split entire routes before fitting.<br>Neighboring frames stay together.</p></div>
+    <div id="route-grid" class="route-grid"></div>
+    <div class="dataset-bottom"><div class="split-legend"><span><i class="lime-bg"></i>8 training routes</span><span><i class="cyan-bg"></i>3 validation routes</span><span><i class="amber-bg"></i>3 test routes</span></div><p class="small">Exact raw and processed image matches excluded across partitions.<br>Different procedural routes can still share road geometry.</p></div>
+  </section>
+
+  <section class="slide" data-title="Preprocessing" data-chapter="Data">
+    <div class="slide-heading"><p class="eyebrow">04 / THE SAME INPUT PIPELINE AT TRAINING AND INFERENCE</p><h2>Raw pixels become<br>a consistent model input</h2></div>
+    <div class="preprocess"><figure><div class="crop-frame"><img id="pre-raw" alt="Original camera image"><div class="crop-mask"><span>30 rows removed</span></div></div><figcaption>160 × 90 RGB</figcaption></figure><span class="flow-arrow">→</span><figure><img id="pre-crop" class="processed" alt="Actual cropped and resized model input"><figcaption>96 × 48 RGB<br>Crop, then bilinear resize</figcaption></figure><span class="flow-arrow">→</span><div class="tensor-demo"><div id="pixel-grid"></div><p class="formula">pixel / 255 − 0.5</p><span class="small">3 channels × 48 × 96</span></div></div>
+    <div class="inline-controls"><button id="pre-next">Another observation <span>↻</span></button><span class="small muted">Plus speed / 30 and a three-value navigation instruction</span></div>
+    <p class="bottom-note">Original steering study preprocessing. The city extension uses a separate 128 × 64 pipeline and longer camera histories.</p>
+  </section>
+
+  <section class="slide cnn-slide" data-title="The CNN forward pass" data-chapter="The CNN">
+    <div class="split-heading"><div><p class="eyebrow">05 / CONVOLUTIONAL NEURAL NETWORK</p><h2>The CNN forward pass</h2></div><div class="inline-controls"><button class="choice selected" data-cnn="cnn_augmented">Augmented CNN</button><button class="choice" data-cnn="cnn_baseline">Baseline CNN</button></div></div>
+    <div class="cnn-theater" id="cnn-network" aria-label="Animated CNN showing filters scanning an image, feature maps, flattening, dense neurons and steering"></div>
+    <div class="network-detail"><span id="layer-number" class="lime mono">01</span><div><h3 id="layer-title">RGB input</h3><p id="layer-detail"></p></div><div class="cnn-actions"><button id="cnn-play">▶ Play full forward pass</button><button id="layer-next">Next layer <span>→</span></button></div></div>
+    <p class="bottom-note">Actual checkpoint activations and sampled weights. Representative feature maps and neurons shown; scanning and signal motion illustrate the computation.</p>
+  </section>
+
+  <section class="slide" data-title="Actual CNN activations" data-chapter="The CNN">
+    <div class="split-heading"><div><p class="eyebrow">06 / A REAL FORWARD PASS</p><h2>What changes<br>inside the network?</h2></div><div class="activation-source"><img id="activation-input" alt="Recorded image used for activation extraction"><span class="small" id="activation-prediction"></span></div></div>
+    <div class="activation-columns" id="activation-columns"></div>
+    <div class="inline-controls"><button id="activation-next">Change the input <span>↻</span></button><button id="activation-model">Compare baseline activations</button><span class="small muted" id="activation-model-label">Augmented CNN checkpoint</span></div>
+    <p class="bottom-note">Actual post-ELU activations from the saved weights. Eight channels per layer, spatially downsampled and normalized per channel for display. These are not saliency maps.</p>
+  </section>
+
+  <section class="slide" data-title="Models predicting steering" data-chapter="Recorded inference">
+    <div class="split-heading"><div><p class="eyebrow">07 / EVERY MODEL ON THE SAME OBSERVATIONS</p><h2>The models in motion</h2></div><span class="evidence-label">RECORDED CHECKPOINT OUTPUTS</span></div>
+    <div class="inference-layout"><div class="replay-view"><img id="replay-image" alt="Recorded held-out road camera frame"><div class="replay-overlay"><span id="replay-route"></span><span id="replay-time"></span></div></div><div id="prediction-dials" class="prediction-dials"></div></div>
+    <div class="playback"><button id="replay-play" aria-label="Play recorded inference">▶ Play</button><input id="replay-scrub" type="range" min="0" value="0" aria-label="Recorded inference frame"><select id="replay-route-select" aria-label="Choose held-out route"></select><span id="replay-index" class="mono"></span></div>
+    <p class="bottom-note">Expert-driven camera observations with saved model predictions. This playback does not show these models controlling the car. Three-frame sampling displays a 10 Hz source sequence at about 3.3 updates/s.</p>
+  </section>
+
+  <section class="slide" data-title="Random Forest decisions" data-chapter="Classical learning">
+    <div class="split-heading"><div><p class="eyebrow">08 / A CLASSICAL MODEL WORKING</p><h2>160 trees.<br>One steering prediction.</h2></div><div class="forest-input"><img id="forest-input" alt="Random Forest input observation"><span class="small">620 engineered features<br>RGB cell means, gradients, speed, navigation</span></div></div>
+    <div class="forest-layout"><div><p class="mono small muted">ACTUAL FIRST THREE LEVELS OF TREE 1</p><div id="tree-path"></div><p id="tree-path-detail" class="small muted"></p></div><div class="forest-votes"><p class="mono small muted">EACH MARK IS ONE TREE’S PREDICTION</p><canvas id="forest-votes" aria-label="Predictions of all 160 saved trees"></canvas><span class="small">Arithmetic mean of all 160 trees</span><strong class="big lime" id="forest-mean"></strong><p class="small" id="forest-leaf"></p><button id="forest-next">Another observation <span>↻</span></button></div></div>
+    <p class="bottom-note">Tree geometry and thresholds come from the saved Random Forest. Lime follows the chosen path. Remaining decisions lead to the actual leaf; all 160 tree predictions form the ensemble mean.</p>
+  </section>
+
+  <section class="slide" data-title="CNN-LSTM memory" data-chapter="Temporal learning">
+    <div class="split-heading"><div><p class="eyebrow">09 / THE TEMPORAL MODEL WORKING</p><h2>Five images.<br>A short visual memory.</h2></div><div class="side-copy">The CNN encodes each frame into 64 values.<br>The LSTM updates 48 memory units.</div></div>
+    <div id="lstm-frames" class="lstm-frames"></div>
+    <div class="memory-layout"><div class="memory-block"><div class="memory-label"><h3>Hidden state</h3><span id="lstm-time" class="mono lime"></span></div><div id="hidden-grid" class="memory-grid"></div><p class="small">48 actual hidden-state values, displayed on a fixed −1 to +1 scale</p></div><div class="memory-block"><h3>Memory gates</h3><div id="memory-gates"></div><p class="small">Mean activation across 48 units. The memory resets for each five-frame window.</p></div><div class="memory-output"><span class="mono small muted">FINAL STEERING</span><strong class="big lime" id="lstm-output"></strong><button id="lstm-step">Next frame <span>→</span></button><button id="lstm-next" class="quiet">Another sequence</button></div></div>
+    <p class="bottom-note">0.4 seconds of recorded history at 10 Hz. Hidden states and gates come from the trained weights; the manually expanded recurrence matches native PyTorch inference.</p>
+  </section>
+
+  <section class="slide" data-title="Improving the CNN" data-chapter="Model improvement">
+    <div class="slide-heading"><p class="eyebrow">10 / A CONTROLLED IMPROVEMENT EXPERIMENT</p><h2>Horizontal reflection<br>improves this CNN’s result</h2></div>
+    <div class="augmentation-layout"><div class="reflect-stage"><img id="augment-image" alt="Camera observation with optional training reflection"><div class="reflect-axis"></div><span id="augment-label" class="mono">ORIGINAL TRAINING EXAMPLE</span></div><div><div class="target-pair"><span>Steering label</span><strong id="augment-target" class="big lime"></strong></div><button id="augment-toggle">Reflect image and label <span>↔</span></button><p class="small">During training, reflection reverses the steering sign<br>and swaps left/right navigation labels.</p></div></div>
+    <div class="improvement"><div><span class="small muted">BASELINE CNN TEST ROUTE-MAE</span><strong>0.05566</strong></div><div class="improvement-arrow">→</div><div><span class="small muted">AUGMENTED CNN TEST ROUTE-MAE</span><strong class="lime">0.03197</strong></div><p class="small">Same architecture, seed, optimizer and endpoints.<br>Single-seed observation; no significance claim.</p></div>
+  </section>
+
+  <section class="slide" data-title="The model comparison" data-chapter="Measured results">
+    <div class="split-heading"><div><p class="eyebrow">11 / FROZEN OFFLINE TEST</p><h2>The augmented CNN<br>has the lowest route error</h2></div><div class="metric-choices"><button class="choice selected" data-metric="route_macro_mae">Route MAE</button><button class="choice" data-metric="turn_mae">Turning MAE</button><button class="choice" data-metric="rmse">RMSE</button></div></div>
+    <div id="score-bars" class="score-bars"></div>
+    <div class="chart-foot"><p id="metric-description"></p><p>2,154 shared test endpoints<br>Three held-out route identities</p></div>
+    <p class="bottom-note">Lower is better. Steering-command units, not degrees. Validation route-macro MAE selected the checkpoint before test scoring. CNN-LSTM alone receives past images.</p>
+  </section>
+
+  <section class="slide" data-title="Where prediction breaks down" data-chapter="Error analysis">
+    <div class="split-heading"><div><p class="eyebrow">12 / EVERY ERROR STAYS IN THE RESULTS</p><h2>Rare extreme commands<br>dominate squared error</h2></div><div class="error-stat"><strong class="huge amber">16</strong><span>Saturated expert commands<br>out of 2,154 test decisions</span></div></div>
+    <div class="error-layout"><figure><img id="error-image" alt="Actual high-error held-out observation"><figcaption id="error-caption"></figcaption></figure><div><div class="error-comparison"><div><span>Expert label</span><strong id="error-target"></strong></div><div><span>Augmented CNN</span><strong id="error-pred" class="amber"></strong></div></div><div class="error-share"><div style="width:82.66%"></div></div><strong class="big amber">82.7%</strong><p>of squared error comes from these 16 saturated commands.</p><p class="small muted">This points to recovery and transition behavior for inspection. It does not establish that the labels are wrong.</p></div></div>
+  </section>
+
+  <section class="slide" data-title="Closing the loop" data-chapter="Driving tests">
+    <div class="split-heading"><div><p class="eyebrow">13 / ACTUAL FEEDBACK DRIVING</p><h2>Prediction accuracy<br>meets closed-loop driving</h2></div><div class="score-pair"><div><strong class="lime">2 / 3</strong><span>CNN arrivals</span></div><div><strong class="muted">0 / 3</strong><span>Always-straight arrivals</span></div></div></div>
+    <div id="closed-routes" class="closed-routes"></div>
+    <div class="inline-controls"><button id="closed-animate">Replay recorded paths <span>↻</span></button><span class="small muted">Path animation reconstructed from logged positions, not a new simulator run</span></div>
+    <p class="bottom-note">One run per model per empty test route. Same speed-only controller, maximum 20 km/h, no expert steering or corrective takeover. One CNN drive left the road.</p>
+  </section>
+
+  <section class="slide city-intro" data-title="The city extension" data-chapter="City extension">
+    <div class="full-video"><video id="city-success-video" controls playsinline preload="metadata" poster="assets/success.jpg"><source src="assets/success.mp4" type="video/mp4"></video></div>
+    <div class="city-heading"><p class="eyebrow">14 / MOVING TRAFFIC AND REAL INTERSECTIONS</p><h2>The city extension</h2><p>Market District · Independent7 checkpoint<br>Native arrival in 116.9 simulated seconds · 14 moving vehicles observed</p></div>
+    <button id="city-play" class="city-play">▶ Play recorded drive</button>
+    <p class="video-disclosure">ACTUAL CNN DRIVE · 2× RECORDED PLAYBACK · MAP/NAVIGATION AIDED · THIS CHECKPOINT FAILED ANOTHER REQUIRED CASE</p>
+  </section>
+
+  <section class="slide" data-title="The city controller" data-chapter="City architecture">
+    <div class="slide-heading"><p class="eyebrow">15 / TWO LEARNED CONTROL BRANCHES</p><h2>Road geometry steers.<br>Camera history sets speed.</h2></div>
+    <div class="city-architecture"><div class="architecture-row route-row"><div class="arch-input"><span class="mono lime">MAP + EGO POSE</span><h3>5 planned lane points</h3><p>3, 5, 8, 12 and 20 metres ahead</p></div><span class="flow-arrow">→</span><div class="arch-model"><span class="mini-network lime" aria-hidden="true">▥ ▥ ▰</span><h3>Route Conv1D CNN</h3><p>13,697 parameters</p></div><span class="flow-arrow">→</span><div class="arch-result"><strong class="lime">STEERING</strong></div></div><div class="architecture-row traffic-row"><div class="arch-input"><span class="mono cyan">FRONT + LEFT + RIGHT RGB</span><h3>5 frames per view</h3><p>Plus speed, turn and causal navigation</p></div><span class="flow-arrow">→</span><div class="arch-model"><span class="mini-network cyan" aria-hidden="true">▥ ▥ ▥</span><h3>Traffic Conv2D CNN</h3><p>513,393 parameters in FullPixel12</p></div><span class="flow-arrow">→</span><div class="arch-result"><strong class="cyan">SPEED / STOP</strong><p>Proportional speed tracker</p></div></div></div>
+    <p class="bottom-note">Latest FullPixel12 architecture: 527,090 combined parameters. Existing turn instruction selects forward/left/right heads. No NPC state, runtime teacher or emergency override enters evaluation.</p>
+  </section>
+
+  <section class="slide" data-title="The route CNN working" data-chapter="City architecture">
+    <div class="split-heading"><div><p class="eyebrow">16 / LEARNED STEERING FROM MAP POINTS</p><h2>The route CNN<br>in a real recorded drive</h2></div><span class="evidence-label">RECOMPUTED FROM SAVED WEIGHTS</span></div>
+    <div class="route-demo"><canvas id="route-points" aria-label="Five recorded ego-relative planned route points"></canvas><div class="route-demo-output"><span class="mono muted">CONV1D · 2 CHANNELS · 5 POINTS</span><div class="route-layer-line"><span>2 → 32</span><span>32 → 32</span><span>160 → 64 → 1</span></div><canvas id="route-wheel" aria-label="Route CNN steering command dial"></canvas><strong id="route-steer" class="big lime"></strong><p id="route-detail"></p></div></div>
+    <div class="playback"><button id="route-play">▶ Play</button><input id="route-scrub" type="range" min="0" value="0" aria-label="Recorded route CNN input"><span id="route-time" class="mono"></span></div>
+    <p class="bottom-note">Each output matches the logged native steering within 0.00001. Route points use map and ego pose. Training used 50,000 synthetic paths and 10,000 validation paths with training-only pure-pursuit labels.</p>
+  </section>
+
+  <section class="slide" data-title="The traffic CNN working" data-chapter="City architecture">
+    <div class="split-heading"><div><p class="eyebrow">17 / THREE VIEWS AND TWO SECONDS OF HISTORY</p><h2>Traffic decisions from three views</h2></div><span class="evidence-label">FROZEN MODEL INFERENCE</span></div>
+    <div class="traffic-views" id="traffic-views"></div>
+    <div class="traffic-history"><span>−2.0 s</span><span>−1.0 s</span><span>−0.4 s</span><span>−0.2 s</span><span>Now</span></div>
+    <div class="traffic-output"><div><span>Measured speed</span><strong id="traffic-speed"></strong><small>km/h</small></div><div><span>Learned target</span><strong id="traffic-target" class="cyan"></strong><small>km/h</small></div><div><span>Stop probability</span><strong id="traffic-stop"></strong></div><div><span>Throttle / brake</span><strong id="traffic-throttle"></strong></div></div>
+    <div class="playback"><button id="traffic-next">Next recorded state <span>→</span></button><input id="traffic-scrub" type="range" min="0" value="0" aria-label="Traffic CNN recorded reference state"><span id="traffic-context" class="mono"></span></div>
+    <p class="bottom-note">FullPixel12 final checkpoint on speed-assisted collection states. These are fresh offline forward passes, not autonomous route passes. Histories use real past frames; training assistance supplies no input to this inference.</p>
+  </section>
+
+  <section class="slide" data-title="Generalization results" data-chapter="Generalization">
+    <div class="split-heading"><div><p class="eyebrow">18 / THE STRONGEST EARLIER COVERAGE</p><h2>12 arrivals.<br><span class="amber">One failed regression.</span></h2></div><p class="side-copy">Independent7 selected epoch 38<br>One fixed checkpoint across 13 opened cases</p></div>
+    <div id="generalization-grid" class="generalization-grid"></div>
+    <div class="generalization-footer"><strong class="big amber">12 / 13</strong><p>All 12 multi-route/traffic cases arrived.<br>The original known-route regression collided at 43.7 seconds.</p><p class="small muted">Rejected candidate.<br>Earlier passes cannot qualify a newer checkpoint.</p></div>
+    <p class="bottom-note">These are development cases, not untouched final tests. Two later traffic failures expanded the current required suite to 15 cases.</p>
+  </section>
+
+  <section class="slide" data-title="What the latest training showed" data-chapter="Generalization">
+    <div class="split-heading"><div><p class="eyebrow">19 / FULLPIXEL12</p><h2>Training loss fell.<br>Driving still failed.</h2></div><div class="side-copy">Both RGB encoders and all maneuver heads<br>6 epochs · 22.2 minutes · 69 recording sets</div></div>
+    <div class="training-charts"><div><p class="mono small muted">TRAINING LOSS</p><canvas id="train-loss" aria-label="FullPixel12 training loss over six epochs"></canvas></div><div><p class="mono small muted">VALIDATION MISSED-STOP RATE</p><canvas id="stop-loss" aria-label="Missed stop targets over six epochs"></canvas></div></div>
+    <div class="latest-results"><div><span>Validation-selected epoch 1</span><strong class="amber">Collision at 35.5 s</strong></div><div><span>Final epoch 6</span><strong class="amber">Collision at 89.7 s</strong></div><p>Both failed the first mandatory route.<br>The remaining 14 cases were skipped for each.</p></div>
+    <p class="bottom-note">39,567 training and 22,319 validation observations include overlapping replay counts. All 592 validation stop targets are scored. More epochs alone did not resolve traffic behavior.</p>
+  </section>
+
+  <section class="slide" data-title="The remaining collision" data-chapter="Generalization">
+    <div class="split-heading"><div><p class="eyebrow">20 / THE FAILURE WE NEED TO EXPLAIN</p><h2>86.8% of the route.<br>A collision near the end.</h2></div><button id="failure-jump">Play the final 12 seconds <span>▶</span></button></div>
+    <div class="failure-layout"><video id="failure-video" controls playsinline preload="metadata" poster="assets/failure.jpg"><source src="assets/failure.mp4" type="video/mp4"></video><aside><p class="mono small amber">LAST LOGGED DECISION</p><strong class="big">12.1 <small>km/h</small></strong><span>Requested target speed</span><strong class="big">+0.545</strong><span>Throttle command</span><p class="small muted">A truck is visible alongside the car in the left view. The trace still requests acceleration. This frame alone does not determine collision responsibility.</p></aside></div>
+    <p class="bottom-note">Actual native FullPixel12 final-epoch recording, at 2× playback. Expert control and emergency override both disabled. Failure retained; checkpoint rejected.</p>
+  </section>
+
+  <section class="slide" data-title="What we can claim" data-chapter="Conclusions">
+    <div class="slide-heading"><p class="eyebrow">21 / THE EVIDENCE BOUNDARY</p><h2>What the work establishes</h2></div>
+    <div class="conclusion-columns"><article><span class="mono lime">ESTABLISHED</span><h3>A measured learning study</h3><p>Verified camera data and grouped splits.</p><p>Classical and deep learning comparison.</p><p>Augmentation improved this CNN’s offline result.</p><p>Recorded learned driving successes and failures.</p></article><article><span class="mono amber">STILL OPEN</span><h3>Reliable city traffic handling</h3><p>One model must pass all 15 development cases.</p><p>Three reserved final layouts remain unopened.</p><p>Braking and side-traffic behavior need diagnosis.</p><p>Real-vehicle performance remains untested.</p></article></div>
+    <p class="bottom-note">Fictional unsignalized streets, no pedestrians, fixed simulator conditions and limited trials. No universal driving or safety claim.</p>
+  </section>
+
+  <section class="slide" data-title="Week 14 and the final submission" data-chapter="Course deliverables">
+    <div class="slide-heading"><p class="eyebrow">22 / THE COURSE MILESTONE</p><h2>The baseline is ready.<br>The submission needs assembly.</h2></div>
+    <div class="milestone-list"><div><strong class="lime">W14</strong><div><h3>Baseline check-in · 20 points</h3><p>One-page writeup, baseline performance, required lab demonstration and final-week plan.</p></div></div><div><strong>W15</strong><div><h3>Presentation · 50 points</h3><p>Approximately 10 minutes plus Q&A. Problem, data, baseline, improvements, comparisons and lessons.</p></div></div><div><strong>W15</strong><div><h3>Friday notebook submission · 20 points</h3><p>All cleaning, EDA and model-building code, clearly labeled. Submit materials to Canvas.</p></div></div></div>
+    <p class="bottom-note">Each member must create a comparison model and receive accurate credit. Team ownership remains to be documented. Explain the proposal’s Udacity-to-MetaDrive scope change at the check-in.</p>
+  </section>
+
+  <section class="slide" data-title="Steering label distribution" data-chapter="Evidence appendix">
+    <div class="split-heading"><div><p class="eyebrow">APPENDIX / EXPLORATORY DATA ANALYSIS</p><h2>Steering labels concentrate<br>near the centre</h2></div><div class="side-copy">7,229 recorded labels<br>All original partitions combined for this description</div></div>
+    <canvas id="steering-histogram" aria-label="Histogram of all retained expert steering labels"></canvas>
+    <div class="histogram-summary"><div><strong class="big lime" id="straight-share"></strong><span>Near-straight labels, |steering| &lt; 0.05</span></div><div><strong class="big" id="turn-share"></strong><span>Turning labels, |steering| ≥ 0.05</span></div><p class="small muted">Always-straight is a meaningful reference.<br>Turning error deserves a separate metric.</p></div>
+    <p class="bottom-note">40 bins across normalized steering [−1, +1]. This distribution describes the frozen corpus and supplies no test-guided tuning. Shared evaluation endpoints exclude incomplete five-frame windows.</p>
+  </section>
+
+  <section class="slide" data-title="The recorded experiment history" data-chapter="Evidence appendix">
+    <div class="split-heading"><div><p class="eyebrow">APPENDIX / EVERY RECORDED DEVELOPMENT ATTEMPT</p><h2>The experiment history</h2></div><p class="side-copy" id="attempt-count"></p></div>
+    <div class="attempt-columns"><div id="attempt-grid" class="attempt-grid"></div><aside id="attempt-detail" aria-live="polite"></aside></div>
+    <p class="bottom-note">Select a snapshot to inspect its saved summary. Counts are recorded arrivals / required cases at that stage. Skipped cases were not attempted. Earlier suite sizes differ, so these counts are not directly comparable success rates.</p>
+  </section>
+
+  <section class="slide sources-slide" data-title="Evidence and methods" data-chapter="Evidence appendix">
+    <div class="slide-heading"><p class="eyebrow">APPENDIX / TRACEABLE EVIDENCE</p><h2>The source of every result</h2></div>
+    <div class="sources-grid"><article><h3>Original comparison</h3><a href="evidence/offline-metrics.json" target="_blank">Saved scores and training summaries ↗</a><a href="evidence/offline-protocol.json" target="_blank">Frozen dataset and selection protocol ↗</a><p>Random Forest, CNN, augmented CNN and CNN-LSTM. One training seed. Steering units are normalized commands.</p></article><article><h3>City extension</h3><a href="evidence/development7.json" target="_blank">Independent7’s complete 13-case results ↗</a><a href="evidence/latest-development.json" target="_blank">FullPixel12 final regression failure ↗</a><a href="evidence/latest-training-protocol.json" target="_blank">Latest training protocol ↗</a></article><article><h3>Inference provenance</h3><a href="evidence/provenance.json" target="_blank">Source hashes and inference checks ↗</a><p>Eight model examples reloaded and checked against saved predictions. LSTM gates independently expanded. Route-CNN outputs matched to native logged actions.</p></article><article><h3>Reading the visuals</h3><p>Layer geometry is schematic. Activation maps show real tensors. Inference animations replay computed outputs. Driving videos show actual simulator trials. Position-path animations reconstruct logged trajectories.</p></article></div>
+    <p class="bottom-note">Built from the local NeuroDrive project. MetaDrive source revision fe54b03327b14bcfc17a9a04b60c8abbee4d7ab1. Course schedule from the supplied CSC 2611 assignment. No training or benchmarks were changed to create this deck.</p>
+  </section>
+</main>
+<footer class="deck-footer"><button id="previous" aria-label="Previous animation or slide">←</button><span id="slide-number" class="mono">01 / 26</span><button id="next" aria-label="Next animation or slide">→</button><span id="slide-title"></span><div id="build-cue" aria-live="polite"><span id="build-counter" class="mono"></span><span id="build-label"></span><i id="build-motion" aria-hidden="true"></i></div><div class="footer-actions"><button id="notes-toggle" aria-label="Toggle speaker notes">Notes <kbd>N</kbd></button><button id="fullscreen" aria-label="Enter full screen">Fullscreen <kbd>F</kbd></button></div></footer>
+<div id="deck-progress" aria-hidden="true"></div>
+<aside id="notes" hidden><strong>Speaker notes</strong><p id="notes-text"></p></aside>
+<dialog id="overview"><div class="overview-head"><span class="mono">NEURODRIVE / CONTENTS</span><button id="overview-close" aria-label="Close overview">Close ✕</button></div><div id="overview-list"></div></dialog>
+<noscript>This presentation needs JavaScript for slide navigation and interactive model visuals.</noscript>
+<script src="evidence.js"></script><script src="deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{
+  "dataset": "data/processed/research-v1.json",
+  "dataset_sha256": "b5dc14307868119fb3955ed0b72204c857299d7ef0d3e1579651c7115051a908",
+  "seed": 42,
+  "epochs_limit": 30,
+  "checkpoint_selection": "validation route-macro MAE",
+  "primary_metric": "route_macro_mae",
+  "units": "normalized steering command [-1,1], not degrees",
+  "preprocessing": {
+    "crop_top": 30,
+    "width": 96,
+    "height": 48,
+    "channels": "RGB",
+    "normalization": "uint8 / 255 - 0.5",
+    "speed_divisor": 30.0
+  },
+  "common_endpoints": {
+    "train": 3629,
+    "validation": 1390,
+    "test": 2154
+  },
+  "temporal_history": "CNN-LSTM: 5 images at 10Hz (0.4s span); others: current image",
+  "augmentation_experiment": "CNN architecture, seed, optimizer and endpoints fixed; horizontal reflection only, flipping steering sign and navigation left/right",
+  "test_policy": "All hyperparameters fixed and all checkpoints selected before test scoring. Test labels are not used for fitting, checkpoint selection or tuning.",
+  "dependencies": {
+    "torch": "2.14.1",
+    "scikit-learn": "1.7.2",
+    "numpy": "2.2.6",
+    "pillow": "12.3.0"
+  },
+  "platform": "macOS-15.7.9-arm64-arm-64bit",
+  "device": "cpu",
+  "threads": 4,
+  "source_sha256": {
+    "/Users/adityamiriyala/Downloads/AI tools final project/ai-tools-final-project/src/neurodrive/models/train.py": "6842cea9f0594750dde806e73e80bc4a0a095297f717a53870538f95f067180b",
+    "/Users/adityamiriyala/Downloads/AI tools final project/ai-tools-final-project/src/neurodrive/models/dataset.py": "976e4f683523a3784dfc041ce66ded392e2b864150be69621c8ae44c53220965",
+    "/Users/adityamiriyala/Downloads/AI tools final project/ai-tools-final-project/src/neurodrive/models/networks.py": "51e4506df4e1f59fd232ed2f3708a596b1365271a431906f3624310059f9f954",
+    "config/model_experiment.json": "fcd8f22f061c2cd860cb17b3f66890e7ef4a61d7f003e18a9d49b6ece66b26f4"
+  }
+}

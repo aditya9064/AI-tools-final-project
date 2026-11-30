@@ -1,0 +1,16 @@
+{
+  "task": "Learn steering and throttle/brake on the known Meridian Quarter route",
+  "map_seed": 30,
+  "map": "XST",
+  "training_traffic_seeds": [1001,1002,1011,1012,1013,1014,1015,1016],
+  "validation_traffic_seeds": [1020,1021,1022],
+  "reserved_final_traffic_seeds": [1051,1052,1053],
+  "inputs": ["RGB image", "current speed", "navigation instruction"],
+  "outputs": ["CNN steering", "CNN throttle/brake"],
+  "runtime_expert_controls": false,
+  "runtime_emergency_brake_override": false,
+  "training": "Navigation-conditioned CNN, recovery perturbations, horizontal reflection, brightness augmentation, weighted turn/brake samples",
+  "development": "Failed validation runs are preserved. Additional expert-annotated development states may be collected in separately versioned rounds.",
+  "final_gate": "Arrival with no collision or off-road event; light-traffic trials must contain actual moving vehicles",
+  "claim_boundary": "Known-route adaptation; does not establish unseen-city or real-vehicle generalization. Original benchmark and checkpoints remain unchanged."
+}

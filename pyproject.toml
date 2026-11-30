@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neurodrive"
+version = "0.1.0"
+description = "Simulator-only autonomous-driving model comparison"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = []
+
+[project.optional-dependencies]
+simulator = ["carla==0.9.16"]
+dev = ["pytest>=8,<9", "ruff>=0.9,<1"]
+data = ["numpy>=1.26,<3", "pillow>=10,<13"]
+ml = ["torch>=2.5,<3", "scikit-learn>=1.5,<2", "matplotlib>=3.9,<4", "nbformat>=5,<6"]
+metadrive = [
+    "metadrive-simulator @ git+https://github.com/metadriverse/metadrive.git@fe54b03327b14bcfc17a9a04b60c8abbee4d7ab1",
+    "panda3d==1.10.16",
+    "numpy==2.2.6",
+    "gymnasium==1.4.0",
+    "opencv-python==5.0.0.93",
+]
+
+[project.scripts]
+neurodrive-doctor = "neurodrive.diagnostics:main"
+neurodrive-smoke = "neurodrive.cli:smoke_main"
+neurodrive-camera-demo = "neurodrive.cli:demo_main"
+neurodrive-collect = "neurodrive.data.collector:main"
+neurodrive-validate-data = "neurodrive.data.validation:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

@@ -1,0 +1,2158 @@
+{
+  "checkpoint": "results/city-learning/generalization-v1/model-dual-independent7/best.pt",
+  "sha256": "976eb4f48236cbfcc011af688d537e0e1e144905ac0689c0d1288f72959e6d46",
+  "passed": false,
+  "expected_cases": 13,
+  "skipped_cases": [],
+  "cases": [
+    {
+      "case": {
+        "id": "baseline-market",
+        "config": "config/city-generalization/valid-start-v2/market.json",
+        "traffic_seed": 1062
+      },
+      "run": "dual-independent7-dev-market",
+      "report": {
+        "status": "complete",
+        "scenario": "fictional_city_opt_in",
+        "config": {
+          "name": "Market District",
+          "map": "XSXT",
+          "seed": 41,
+          "max_steps": 1800,
+          "target_speed_kmh": 18.0,
+          "lane_num": 2,
+          "lane_width": 3.5,
+          "traffic_density": 0.05,
+          "traffic_mode": "respawn",
+          "building_spacing_m": 22.0,
+          "building_clearance_m": 6.0,
+          "max_buildings": 100,
+          "video_stride": 2,
+          "video_fps": 10,
+          "ensure_clear_spawn": true
+        },
+        "controller": "city-cnn",
+        "traffic_seed": 1062,
+        "source_revision": "fe54b03327b14bcfc17a9a04b60c8abbee4d7ab1",
+        "benchmark_eligible": false,
+        "evidence_label": "trained city CNN; actual closed-loop simulation trial; inspect model_inputs",
+        "visual_buildings_have_collision_bodies": false,
+        "video_playback_speed": 2.0,
+        "limitations": "Unsignalized synthetic intersections; no pedestrian or traffic-safety qualification.",
+        "initial_spawn_protocol": {
+          "protocol": "reset-only exact body overlap repair; no safety halo or driving intervention",
+          "traffic_count_before": 14,
+          "traffic_count_after": 14,
+          "relocations": [],
+          "initial_ego_overlap_after": false
+        },
+        "camera_calibration": {
+          "front_alignment": 0.9999999999999999,
+          "views": {
+            "left": {
+              "bearing_degrees_from_front": 60.00000124966919,
+              "field_of_view_degrees": [
+                90.0,
+                58.715511322021484
+              ],
+              "buffer_size": [
+                160,
+                90
+              ],
+              "parent_is_front_camera_parent": true
+            },
+            "right": {
+              "bearing_degrees_from_front": -59.99999840434598,
+              "field_of_view_degrees": [
+                90.0,
+                58.715511322021484
+              ],
+              "buffer_size": [
+                160,
+                90
+              ],
+              "parent_is_front_camera_parent": true
+            }
+          }
+        },
+        "blocks": [
+          {
+            "id": "I",
+            "pre_block_socket_index": null
+          },
+          {
+            "radius": 10.0,
+            "change_lane_num": 0,
+            "decrease_increase": 0,
+            "id": "X",
+            "pre_block_socket_index": "0I-socket0"
+          },
+          {
+            "length": 62.280059814453125,
+            "id": "S",
+            "pre_block_socket_index": "1X-socket2"
+          },
+          {
+            "radius": 10.0,
+            "change_lane_num": 0,
+            "decrease_increase": 1,
+            "id": "X",
+            "pre_block_socket_index": "2S-socket0"
+          },
+          {
+            "radius": 10.0,
+            "t_type": 2,
+            "change_lane_num": 0,
+            "decrease_increase": 1,
+            "id": "T",
+            "pre_block_socket_index": "3X-socket1"
+          }
+        ],
+        "building_count": 65,
+        "min_building_lane_clearance_m": 7.170586507781026,
+        "source_sha256": {
+          "city.py": "e49929277c0519811194a2b500f5b846bd7ddf9ccea9508c923fe5d8d2d094a7",
+          "city_scene.py": "fa44c9df2ebdb5e36d5457c132be64f6c271dce8e31cf285ae7afc12cddf2308",
+          "city_spawn.py": "6e20d062c0fab57ba79db0b9fa156cd4e21391907c0c69975b4e666bfbce35e6"
+        },
+        "checkpoint": "results/city-learning/generalization-v1/model-dual-independent7/best.pt",
+        "checkpoint_sha256": "976eb4f48236cbfcc011af688d537e0e1e144905ac0689c0d1288f72959e6d46",
+        "steering_control": "Conv1D route CNN",
+        "longitudinal_control": "CNN target speed + P speed tracker",
+        "learned_control_mode": "target-speed",
+        "expert_controls_at_runtime": false,
+        "external_emergency_brake": false,
+        "model_inputs": [
+          "front/left/right RGB history",
+          "current_speed",
+          "navigation_instruction",
+          "route waypoint and curvature history",
+          "local planned lane points at 3,5,8,12,20m"
+        ],
+        "camera_only": false,
+        "local_route_uses_simulator_map_and_ego_pose": true,
+        "route_lane_preference": "outer legal lane; fixed before drive, no traffic-state input",
+        "planned_lane_index": 1,
+        "learned_stop_head": true,
+        "traffic_navigation_used": true,
+        "camera_views": [
+          "front",
+          "left",
+          "right"
+        ],
+        "rgb_history_offsets_s": [
+          -2.0,
+          -1.0,
+          -0.4,
+          -0.2,
+          0.0
+        ],
+        "navigation_aided": true,
+        "navigation_encoding": "current_and_backward_differences",
+        "policy_architecture": "ResidualLeftManeuverVisionCityCNN",
+        "outcome": "arrived",
+        "steps": 1169,
+        "simulation_seconds": 116.9,
+        "final_route_completion": 0.9832365891136279,
+        "arrived": true,
+        "collision": false,
+        "off_road": false,
+        "max_active_traffic": 14,
+        "max_moving_traffic": 14,
+        "braking_decisions": 85,
+        "traffic_presence_verified": true,
+        "navigation_commands": {
+          "forward": 880,
+          "left": 289
+        },
+        "mean_speed_kmh": 9.250711693668253,
+        "observed_path_distance_m": 300.34159609532634,
+        "video_frames": 605,
+        "video_path": "/Users/adityamiriyala/Downloads/AI tools final project/ai-tools-final-project/results/city-learning/generalization-v1/dual-independent7-dev-market/run.mp4",
+        "elapsed_seconds": 192.4895356670022
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "id": "baseline-opened-final-v2-1",
+        "config": "config/city-generalization/valid-start-v2/reserved-v2-1.json",
+        "traffic_seed": 3051
+      },
+      "run": "dual-independent7-dev-opened-final-v2-1",
+      "report": {
+        "status": "complete",
+        "scenario": "fictional_city_opt_in",
+        "config": {
+          "name": "Reserved City 71",
+          "map": "XST",
+          "seed": 71,
+          "max_steps": 1800,
+          "target_speed_kmh": 18.0,
+          "lane_num": 2,
+          "lane_width": 3.5,
+          "traffic_density": 0.05,
+          "traffic_mode": "respawn",
+          "building_spacing_m": 22.0,
+          "building_clearance_m": 6.0,
+          "max_buildings": 100,
+          "video_stride": 2,
+          "video_fps": 10,
+          "ensure_clear_spawn": true
+        },
+        "controller": "city-cnn",
+        "traffic_seed": 3051,
+        "source_revision": "fe54b03327b14bcfc17a9a04b60c8abbee4d7ab1",
+        "benchmark_eligible": false,
+        "evidence_label": "trained city CNN; actual closed-loop simulation trial; inspect model_inputs",
+        "visual_buildings_have_collision_bodies": false,
+        "video_playback_speed": 2.0,
+        "limitations": "Unsignalized synthetic intersections; no pedestrian or traffic-safety qualification.",
+        "initial_spawn_protocol": {
+          "protocol": "reset-only exact body overlap repair; no safety halo or driving intervention",
+          "traffic_count_before": 10,
+          "traffic_count_after": 10,
+          "relocations": [],
+          "initial_ego_overlap_after": false
+        },
+        "camera_calibration": {
+          "front_alignment": 0.9999999999999999,
+          "views": {
+            "left": {
+              "bearing_degrees_from_front": 60.00000124966919,
+              "field_of_view_degrees": [
+                90.0,
+                58.715511322021484
+              ],
+              "buffer_size": [
+                160,
+                90
+              ],
+              "parent_is_front_camera_parent": true
+            },
+            "right": {
+              "bearing_degrees_from_front": -59.99999840434598,
+              "field_of_view_degrees": [
+                90.0,
+                58.715511322021484
+              ],
+              "buffer_size": [
+                160,
+                90
+              ],
+              "parent_is_front_camera_parent": true
+            }
+          }
+        },
+        "blocks": [
+          {
+            "id": "I",
+            "pre_block_socket_index": null
+          },
+          {
+            "change_lane_num": 0,
+            "radius": 10.0,
+            "decrease_increase": 0,
+            "id": "X",
+            "pre_block_socket_index": "0I-socket0"
+          },
+          {
+            "length": 67.1794662475586,
+            "id": "S",
+            "pre_block_socket_index": "1X-socket2"
+          },
+          {
+            "t_type": 0,
+            "change_lane_num": 0,
+            "radius": 10.0,
+            "decrease_increase": 0,
+            "id": "T",
+            "pre_block_socket_index": "2S-socket0"
+          }
+        ],
+        "building_count": 56,
+        "min_building_lane_clearance_m": 6.198312252766263,
+        "source_sha256": {
+          "city.py": "e49929277c0519811194a2b500f5b846bd7ddf9ccea9508c923fe5d8d2d094a7",
+          "city_scene.py": "fa44c9df2ebdb5e36d5457c132be64f6c271dce8e31cf285ae7afc12cddf2308",
+          "city_spawn.py": "6e20d062c0fab57ba79db0b9fa156cd4e21391907c0c69975b4e666bfbce35e6"
+        },
+        "checkpoint": "results/city-learning/generalization-v1/model-dual-independent7/best.pt",
+        "checkpoint_sha256": "976eb4f48236cbfcc011af688d537e0e1e144905ac0689c0d1288f72959e6d46",
+        "steering_control": "Conv1D route CNN",
+        "longitudinal_control": "CNN target speed + P speed tracker",
+        "learned_control_mode": "target-speed",
+        "expert_controls_at_runtime": false,
+        "external_emergency_brake": false,
+        "model_inputs": [
+          "front/left/right RGB history",
+          "current_speed",
+          "navigation_instruction",
+          "route waypoint and curvature history",
+          "local planned lane points at 3,5,8,12,20m"
+        ],
+        "camera_only": false,
+        "local_route_uses_simulator_map_and_ego_pose": true,
+        "route_lane_preference": "outer legal lane; fixed before drive, no traffic-state input",
+        "planned_lane_index": 1,
+        "learned_stop_head": true,
+        "traffic_navigation_used": true,
+        "camera_views": [
+          "front",
+          "left",
+          "right"
+        ],
+        "rgb_history_offsets_s": [
+          -2.0,
+          -1.0,
+          -0.4,
+          -0.2,
+          0.0
+        ],
+        "navigation_aided": true,
+        "navigation_encoding": "current_and_backward_differences",
+        "policy_architecture": "ResidualLeftManeuverVisionCityCNN",
+        "outcome": "arrived",
+        "steps": 971,
+        "simulation_seconds": 97.10000000000001,
+        "final_route_completion": 0.9784224287563654,
+        "arrived": true,
+        "collision": false,
+        "off_road": false,
+        "max_active_traffic": 10,
+        "max_moving_traffic": 10,
+        "braking_decisions": 80,
+        "traffic_presence_verified": true,
+        "navigation_commands": {
+          "forward": 642,
+          "left": 329
+        },
+        "mean_speed_kmh": 8.901478357553602,
+        "observed_path_distance_m": 240.0475996775125,
+        "video_frames": 506,
+        "video_path": "/Users/adityamiriyala/Downloads/AI tools final project/ai-tools-final-project/results/city-learning/generalization-v1/dual-independent7-dev-opened-final-v2-1/run.mp4",
+        "elapsed_seconds": 161.87952779093757
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "id": "baseline-opened-final-v2-2",
+        "config": "config/city-generalization/valid-start-v2/reserved-v2-2.json",
+        "traffic_seed": 3052
+      },
+      "run": "dual-independent7-dev-opened-final-v2-2",
+      "report": {
+        "status": "complete",
+        "scenario": "fictional_city_opt_in",
+        "config": {
+          "name": "Reserved City 72",
+          "map": "XSXT",
+          "seed": 72,
+          "max_steps": 1800,
+          "target_speed_kmh": 18.0,
+          "lane_num": 2,
+          "lane_width": 3.5,
+          "traffic_density": 0.05,
+          "traffic_mode": "respawn",
+          "building_spacing_m": 22.0,
+          "building_clearance_m": 6.0,
+          "max_buildings": 100,
+          "video_stride": 2,
+          "video_fps": 10,
+          "ensure_clear_spawn": true
+        },
+        "controller": "city-cnn",
+        "traffic_seed": 3052,
+        "source_revision": "fe54b03327b14bcfc17a9a04b60c8abbee4d7ab1",
+        "benchmark_eligible": false,
+        "evidence_label": "trained city CNN; actual closed-loop simulation trial; inspect model_inputs",
+        "visual_buildings_have_collision_bodies": false,
+        "video_playback_speed": 2.0,
+        "limitations": "Unsignalized synthetic intersections; no pedestrian or traffic-safety qualification.",
+        "initial_spawn_protocol": {
+          "protocol": "reset-only exact body overlap repair; no safety halo or driving intervention",
+          "traffic_count_before": 14,
+          "traffic_count_after": 14,
+          "relocations": [],
+          "initial_ego_overlap_after": false
+        },
+        "camera_calibration": {
+          "front_alignment": 0.9999999999999999,
+          "views": {
+            "left": {
+              "bearing_degrees_from_front": 60.00000124966919,
+              "field_of_view_degrees": [
+                90.0,
+                58.715511322021484
+              ],
+              "buffer_size": [
+                160,
+                90
+              ],
+              "parent_is_front_camera_parent": true
+            },
+            "right": {
+              "bearing_degrees_from_front": -59.99999840434598,
+              "field_of_view_degrees": [
+                90.0,
+                58.715511322021484
+              ],
+              "buffer_size": [
+                160,
+                90
+              ],
+              "parent_is_front_camera_parent": true
+            }
+          }
+        },
+        "blocks": [
+          {
+            "id": "I",
+            "pre_block_socket_index": null
+          },
+          {
+            "decrease_increase": 1,
+            "change_lane_num": 0,
+            "radius": 10.0,
+            "id": "X",
+            "pre_block_socket_index": "0I-socket0"
+          },
+          {
+            "length": 62.36609649658203,
+            "id": "S",
+            "pre_block_socket_index": "1X-socket1"
+          },
+          {
+            "decrease_increase": 0,
+            "change_lane_num": 0,
+            "radius": 10.0,
+            "id": "X",
+            "pre_block_socket_index": "2S-socket0"
+          },
+          {
+            "decrease_increase": 0,
+            "change_lane_num": 0,
+            "radius": 10.0,
+            "t_type": 0,
+            "id": "T",
+            "pre_block_socket_index": "3X-socket1"
+          }
+        ],
+        "building_count": 60,
+        "min_building_lane_clearance_m": 6.4260046756015115,
+        "source_sha256": {
+          "city.py": "e49929277c0519811194a2b500f5b846bd7ddf9ccea9508c923fe5d8d2d094a7",
+          "city_scene.py": "fa44c9df2ebdb5e36d5457c132be64f6c271dce8e31cf285ae7afc12cddf2308",
+          "city_spawn.py": "6e20d062c0fab57ba79db0b9fa156cd4e21391907c0c69975b4e666bfbce35e6"
+        },
+        "checkpoint": "results/city-learning/generalization-v1/model-dual-independent7/best.pt",
+        "checkpoint_sha256": "976eb4f48236cbfcc011af688d537e0e1e144905ac0689c0d1288f72959e6d46",
+        "steering_control": "Conv1D route CNN",
+        "longitudinal_control": "CNN target speed + P speed tracker",
+        "learned_control_mode": "target-speed",
+        "expert_controls_at_runtime": false,
+        "external_emergency_brake": false,
+        "model_inputs": [
+          "front/left/right RGB history",
+          "current_speed",
+          "navigation_instruction",
+          "route waypoint and curvature history",
+          "local planned lane points at 3,5,8,12,20m"
+        ],
+        "camera_only": false,
+        "local_route_uses_simulator_map_and_ego_pose": true,
+        "route_lane_preference": "outer legal lane; fixed before drive, no traffic-state input",
+        "planned_lane_index": 1,
+        "learned_stop_head": true,
+        "traffic_navigation_used": true,
+        "camera_views": [
+          "front",
+          "left",
+          "right"
+        ],
+        "rgb_history_offsets_s": [
+          -2.0,
+          -1.0,
+          -0.4,
+          -0.2,
+          0.0
+        ],
+        "navigation_aided": true,
+        "navigation_encoding": "current_and_backward_differences",
+        "policy_architecture": "ResidualLeftManeuverVisionCityCNN",
+        "outcome": "arrived",
+        "steps": 1178,
+        "simulation_seconds": 117.80000000000001,
+        "final_route_completion": 0.9827070239901765,
+        "arrived": true,
+        "collision": false,
+        "off_road": false,
+        "max_active_traffic": 14,
+        "max_moving_traffic": 14,
+        "braking_decisions": 135,
+        "traffic_presence_verified": true,
+        "navigation_commands": {
+          "forward": 929,
+          "left": 249
+        },
+        "mean_speed_kmh": 9.176219903462353,
+        "observed_path_distance_m": 300.27096111837676,
+        "video_frames": 609,
+        "video_path": "/Users/adityamiriyala/Downloads/AI tools final project/ai-tools-final-project/results/city-learning/generalization-v1/dual-independent7-dev-opened-final-v2-2/run.mp4",
+        "elapsed_seconds": 193.95991849992424
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "id": "baseline-opened-final-v1-2",
+        "config": "config/city-generalization/valid-start-v2/reserved-2.json",
+        "traffic_seed": 2052
+      },
+      "run": "dual-independent7-dev-opened-final-v1-2",
+      "report": {
+        "status": "complete",
+        "scenario": "fictional_city_opt_in",
+        "config": {
+          "name": "Reserved City 2",
+          "map": "XSXT",
+          "seed": 62,
+          "max_steps": 1800,
+          "target_speed_kmh": 18.0,
+          "lane_num": 2,
+          "lane_width": 3.5,
+          "traffic_density": 0.05,
+          "traffic_mode": "respawn",
+          "building_spacing_m": 22.0,
+          "building_clearance_m": 6.0,
+          "max_buildings": 100,
+          "video_stride": 2,
+          "video_fps": 10,
+          "ensure_clear_spawn": true
+        },
+        "controller": "city-cnn",
+        "traffic_seed": 2052,
+        "source_revision": "fe54b03327b14bcfc17a9a04b60c8abbee4d7ab1",
+        "benchmark_eligible": false,
+        "evidence_label": "trained city CNN; actual closed-loop simulation trial; inspect model_inputs",
+        "visual_buildings_have_collision_bodies": false,
+        "video_playback_speed": 2.0,
+        "limitations": "Unsignalized synthetic intersections; no pedestrian or traffic-safety qualification.",
+        "initial_spawn_protocol": {
+          "protocol": "reset-only exact body overlap repair; no safety halo or driving intervention",
+          "traffic_count_before": 14,
+          "traffic_count_after": 14,
+          "relocations": [],
+          "initial_ego_overlap_after": false
+        },
+        "camera_calibration": {
+          "front_alignment": 0.9999999999999999,
+          "views": {
+            "left": {
+              "bearing_degrees_from_front": 60.00000124966919,
+              "field_of_view_degrees": [
+                90.0,
+                58.715511322021484
+              ],
+              "buffer_size": [
+                160,
+                90
+              ],
+              "parent_is_front_camera_parent": true
+            },
+            "right": {
+              "bearing_degrees_from_front": -59.99999840434598,
+              "field_of_view_degrees": [
+                90.0,
+                58.715511322021484
+              ],
+              "buffer_size": [
+                160,
+                90
+              ],
+              "parent_is_front_camera_parent": true
+            }
+          }
+        },
+        "blocks": [
+          {
+            "id": "I",
+            "pre_block_socket_index": null
+          },
+          {
+            "change_lane_num": 0,
+            "radius": 10.0,
+            "decrease_increase": 0,
+            "id": "X",
+            "pre_block_socket_index": "0I-socket0"
+          },
+          {
+            "length": 58.850032806396484,
+            "id": "S",
+            "pre_block_socket_index": "1X-socket1"
+          },
+          {
+            "change_lane_num": 0,
+            "radius": 10.0,
+            "decrease_increase": 0,
+            "id": "X",
+            "pre_block_socket_index": "2S-socket0"
+          },
+          {
+            "t_type": 1,
+            "radius": 10.0,
+            "change_lane_num": 0,
+            "decrease_increase": 0,
+            "id": "T",
+            "pre_block_socket_index": "3X-socket0"
+          }
+        ],
+        "building_count": 62,
+        "min_building_lane_clearance_m": 6.7462385273185035,
+        "source_sha256": {
+          "city.py": "e49929277c0519811194a2b500f5b846bd7ddf9ccea9508c923fe5d8d2d094a7",
+          "city_scene.py": "fa44c9df2ebdb5e36d5457c132be64f6c271dce8e31cf285ae7afc12cddf2308",
+          "city_spawn.py": "6e20d062c0fab57ba79db0b9fa156cd4e21391907c0c69975b4e666bfbce35e6"
+        },
+        "checkpoint": "results/city-learning/generalization-v1/model-dual-independent7/best.pt",
+        "checkpoint_sha256": "976eb4f48236cbfcc011af688d537e0e1e144905ac0689c0d1288f72959e6d46",
+        "steering_control": "Conv1D route CNN",
+        "longitudinal_control": "CNN target speed + P speed tracker",
+        "learned_control_mode": "target-speed",
+        "expert_controls_at_runtime": false,
+        "external_emergency_brake": false,
+        "model_inputs": [
+          "front/left/right RGB history",
+          "current_speed",
+          "navigation_instruction",
+          "route waypoint and curvature history",
+          "local planned lane points at 3,5,8,12,20m"
+        ],
+        "camera_only": false,
+        "local_route_uses_simulator_map_and_ego_pose": true,
+        "route_lane_preference": "outer legal lane; fixed before drive, no traffic-state input",
+        "planned_lane_index": 1,
+        "learned_stop_head": true,
+        "traffic_navigation_used": true,
+        "camera_views": [
+          "front",
+          "left",
+          "right"
+        ],
+        "rgb_history_offsets_s": [
+          -2.0,
+          -1.0,
+          -0.4,
+          -0.2,
+          0.0
+        ],
+        "navigation_aided": true,
+        "navigation_encoding": "current_and_backward_differences",
+        "policy_architecture": "ResidualLeftManeuverVisionCityCNN",
+        "outcome": "arrived",
+        "steps": 1082,
+        "simulation_seconds": 108.2,
+        "final_route_completion": 0.9868316233873173,
+        "arrived": true,
+        "collision": false,
+        "off_road": false,
+        "max_active_traffic": 14,
+        "max_moving_traffic": 14,
+        "braking_decisions": 112,
+        "traffic_presence_verified": true,
+        "navigation_commands": {
+          "forward": 652,
+          "right": 430
+        },
+        "mean_speed_kmh": 8.82099148240392,
+        "observed_path_distance_m": 265.08134327402337,
+        "video_frames": 561,
+        "video_path": "/Users/adityamiriyala/Downloads/AI tools final project/ai-tools-final-project/results/city-learning/generalization-v1/dual-independent7-dev-opened-final-v1-2/run.mp4",
+        "elapsed_seconds": 222.7596461250214
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "id": "baseline-canal",
+        "config": "config/city-generalization/valid-start-v2/canal.json",
+        "traffic_seed": 1061
+      },
+      "run": "dual-independent7-dev-canal",
+      "report": {
+        "status": "complete",
+        "scenario": "fictional_city_opt_in",
+        "config": {
+          "name": "Canal District",
+          "map": "XST",
+          "seed": 31,
+          "max_steps": 1800,
+          "target_speed_kmh": 18.0,
+          "lane_num": 2,
+          "lane_width": 3.5,
+          "traffic_density": 0.05,
+          "traffic_mode": "respawn",
+          "building_spacing_m": 22.0,
+          "building_clearance_m": 6.0,
+          "max_buildings": 100,
+          "video_stride": 2,
+          "video_fps": 10,
+          "ensure_clear_spawn": true
+        },
+        "controller": "city-cnn",
+        "traffic_seed": 1061,
+        "source_revision": "fe54b03327b14bcfc17a9a04b60c8abbee4d7ab1",
+        "benchmark_eligible": false,
+        "evidence_label": "trained city CNN; actual closed-loop simulation trial; inspect model_inputs",
+        "visual_buildings_have_collision_bodies": false,
+        "video_playback_speed": 2.0,
+        "limitations": "Unsignalized synthetic intersections; no pedestrian or traffic-safety qualification.",
+        "initial_spawn_protocol": {
+          "protocol": "reset-only exact body overlap repair; no safety halo or driving intervention",
+          "traffic_count_before": 10,
+          "traffic_count_after": 10,
+          "relocations": [],
+          "initial_ego_overlap_after": false
+        },
+        "camera_calibration": {
+          "front_alignment": 0.9999999999999999,
+          "views": {
+            "left": {
+              "bearing_degrees_from_front": 60.00000124966919,
+              "field_of_view_degrees": [
+                90.0,
+                58.715511322021484
+              ],
+              "buffer_size": [
+                160,
+                90
+              ],
+              "parent_is_front_camera_parent": true
+            },
+            "right": {
+              "bearing_degrees_from_front": -59.99999840434598,
+              "field_of_view_degrees": [
+                90.0,
+                58.715511322021484
+              ],
+              "buffer_size": [
+                160,
+                90
+              ],
+              "parent_is_front_camera_parent": true
+            }
+          }
+        },
+        "blocks": [
+          {
+            "id": "I",
+            "pre_block_socket_index": null
+          },
+          {
+            "decrease_increase": 1,
+            "change_lane_num": 0,
+            "radius": 10.0,
+            "id": "X",
+            "pre_block_socket_index": "0I-socket0"
+          },
+          {
+            "length": 50.79326629638672,
+            "id": "S",
+            "pre_block_socket_index": "1X-socket1"
+          },
+          {
+            "decrease_increase": 1,
+            "t_type": 1,
+            "change_lane_num": 0,
+            "radius": 10.0,
+            "id": "T",
+            "pre_block_socket_index": "2S-socket0"
+          }
+        ],
+        "building_count": 44,
+        "min_building_lane_clearance_m": 6.850697249168968,
+        "source_sha256": {
+          "city.py": "e49929277c0519811194a2b500f5b846bd7ddf9ccea9508c923fe5d8d2d094a7",
+          "city_scene.py": "fa44c9df2ebdb5e36d5457c132be64f6c271dce8e31cf285ae7afc12cddf2308",
+          "city_spawn.py": "6e20d062c0fab57ba79db0b9fa156cd4e21391907c0c69975b4e666bfbce35e6"
+        },
+        "checkpoint": "results/city-learning/generalization-v1/model-dual-independent7/best.pt",
+        "checkpoint_sha256": "976eb4f48236cbfcc011af688d537e0e1e144905ac0689c0d1288f72959e6d46",
+        "steering_control": "Conv1D route CNN",
+        "longitudinal_control": "CNN target speed + P speed tracker",
+        "learned_control_mode": "target-speed",
+        "expert_controls_at_runtime": false,
+        "external_emergency_brake": false,
+        "model_inputs": [
+          "front/left/right RGB history",
+          "current_speed",
+          "navigation_instruction",
+          "route waypoint and curvature history",
+          "local planned lane points at 3,5,8,12,20m"
+        ],
+        "camera_only": false,
+        "local_route_uses_simulator_map_and_ego_pose": true,
+        "route_lane_preference": "outer legal lane; fixed before drive, no traffic-state input",
+        "planned_lane_index": 1,
+        "learned_stop_head": true,
+        "traffic_navigation_used": true,
+        "camera_views": [
+          "front",
+          "left",
+          "right"
+        ],
+        "rgb_history_offsets_s": [
+          -2.0,
+          -1.0,
+          -0.4,
+          -0.2,
+          0.0
+        ],
+        "navigation_aided": true,
+        "navigation_encoding": "current_and_backward_differences",
+        "policy_architecture": "ResidualLeftManeuverVisionCityCNN",
+        "outcome": "arrived",
+        "steps": 1002,
+        "simulation_seconds": 100.2,
+        "final_route_completion": 0.9800714431183106,
+        "arrived": true,
+        "collision": false,
+        "off_road": false,
+        "max_active_traffic": 10,
+        "max_moving_traffic": 10,
+        "braking_decisions": 105,
+        "traffic_presence_verified": true,
+        "navigation_commands": {
+          "forward": 607,
+          "right": 395
+        },
+        "mean_speed_kmh": 7.4533794399998,
+        "observed_path_distance_m": 207.1832627920435,
+        "video_frames": 521,
+        "video_path": "/Users/adityamiriyala/Downloads/AI tools final project/ai-tools-final-project/results/city-learning/generalization-v1/dual-independent7-dev-canal/run.mp4",
+        "elapsed_seconds": 168.35722250002436
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "id": "baseline-opened-final-v2-3",
+        "config": "config/city-generalization/valid-start-v2/reserved-v2-3.json",
+        "traffic_seed": 3053
+      },
+      "run": "dual-independent7-dev-opened-final-v2-3",
+      "report": {
+        "status": "complete",
+        "scenario": "fictional_city_opt_in",
+        "config": {
+          "name": "Reserved City 73",
+          "map": "TXS",
+          "seed": 73,
+          "max_steps": 1800,
+          "target_speed_kmh": 18.0,
+          "lane_num": 2,
+          "lane_width": 3.5,
+          "traffic_density": 0.05,
+          "traffic_mode": "respawn",
+          "building_spacing_m": 22.0,
+          "building_clearance_m": 6.0,
+          "max_buildings": 100,
+          "video_stride": 2,
+          "video_fps": 10,
+          "ensure_clear_spawn": true
+        },
+        "controller": "city-cnn",
+        "traffic_seed": 3053,
+        "source_revision": "fe54b03327b14bcfc17a9a04b60c8abbee4d7ab1",
+        "benchmark_eligible": false,
+        "evidence_label": "trained city CNN; actual closed-loop simulation trial; inspect model_inputs",
+        "visual_buildings_have_collision_bodies": false,
+        "video_playback_speed": 2.0,
+        "limitations": "Unsignalized synthetic intersections; no pedestrian or traffic-safety qualification.",
+        "initial_spawn_protocol": {
+          "protocol": "reset-only exact body overlap repair; no safety halo or driving intervention",
+          "traffic_count_before": 8,
+          "traffic_count_after": 8,
+          "relocations": [],
+          "initial_ego_overlap_after": false
+        },
+        "camera_calibration": {
+          "front_alignment": 0.9999999999999999,
+          "views": {
+            "left": {
+              "bearing_degrees_from_front": 60.00000124966919,
+              "field_of_view_degrees": [
+                90.0,
+                58.715511322021484
+              ],
+              "buffer_size": [
+                160,
+                90
+              ],
+              "parent_is_front_camera_parent": true
+            },
+            "right": {
+              "bearing_degrees_from_front": -59.99999840434598,
+              "field_of_view_degrees": [
+                90.0,
+                58.715511322021484
+              ],
+              "buffer_size": [
+                160,
+                90
+              ],
+              "parent_is_front_camera_parent": true
+            }
+          }
+        },
+        "blocks": [
+          {
+            "id": "I",
+            "pre_block_socket_index": null
+          },
+          {
+            "t_type": 2,
+            "decrease_increase": 1,
+            "change_lane_num": 0,
+            "radius": 10.0,
+            "id": "T",
+            "pre_block_socket_index": "0I-socket0"
+          },
+          {
+            "decrease_increase": 0,
+            "change_lane_num": 0,
+            "radius": 10.0,
+            "id": "X",
+            "pre_block_socket_index": "1T-socket0"
+          },
+          {
+            "length": 70.28713989257812,
+            "id": "S",
+            "pre_block_socket_index": "2X-socket1"
+          }
+        ],
+        "building_count": 34,
+        "min_building_lane_clearance_m": 6.40317820216452,
+        "source_sha256": {
+          "city.py": "e49929277c0519811194a2b500f5b846bd7ddf9ccea9508c923fe5d8d2d094a7",
+          "city_scene.py": "fa44c9df2ebdb5e36d5457c132be64f6c271dce8e31cf285ae7afc12cddf2308",
+          "city_spawn.py": "6e20d062c0fab57ba79db0b9fa156cd4e21391907c0c69975b4e666bfbce35e6"
+        },
+        "checkpoint": "results/city-learning/generalization-v1/model-dual-independent7/best.pt",
+        "checkpoint_sha256": "976eb4f48236cbfcc011af688d537e0e1e144905ac0689c0d1288f72959e6d46",
+        "steering_control": "Conv1D route CNN",
+        "longitudinal_control": "CNN target speed + P speed tracker",
+        "learned_control_mode": "target-speed",
+        "expert_controls_at_runtime": false,
+        "external_emergency_brake": false,
+        "model_inputs": [
+          "front/left/right RGB history",
+          "current_speed",
+          "navigation_instruction",
+          "route waypoint and curvature history",
+          "local planned lane points at 3,5,8,12,20m"
+        ],
+        "camera_only": false,
+        "local_route_uses_simulator_map_and_ego_pose": true,
+        "route_lane_preference": "outer legal lane; fixed before drive, no traffic-state input",
+        "planned_lane_index": 1,
+        "learned_stop_head": true,
+        "traffic_navigation_used": true,
+        "camera_views": [
+          "front",
+          "left",
+          "right"
+        ],
+        "rgb_history_offsets_s": [
+          -2.0,
+          -1.0,
+          -0.4,
+          -0.2,
+          0.0
+        ],
+        "navigation_aided": true,
+        "navigation_encoding": "current_and_backward_differences",
+        "policy_architecture": "ResidualLeftManeuverVisionCityCNN",
+        "outcome": "arrived",
+        "steps": 898,
+        "simulation_seconds": 89.80000000000001,
+        "final_route_completion": 0.9822226518942734,
+        "arrived": true,
+        "collision": false,
+        "off_road": false,
+        "max_active_traffic": 8,
+        "max_moving_traffic": 8,
+        "braking_decisions": 104,
+        "traffic_presence_verified": true,
+        "navigation_commands": {
+          "forward": 680,
+          "right": 218
+        },
+        "mean_speed_kmh": 9.082752823378659,
+        "observed_path_distance_m": 226.53507947371492,
+        "video_frames": 469,
+        "video_path": "/Users/adityamiriyala/Downloads/AI tools final project/ai-tools-final-project/results/city-learning/generalization-v1/dual-independent7-dev-opened-final-v2-3/run.mp4",
+        "elapsed_seconds": 151.0474842080148
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "id": "baseline-opened-final-v1-3",
+        "config": "config/city-generalization/valid-start-v2/reserved-3.json",
+        "traffic_seed": 2053
+      },
+      "run": "dual-independent7-dev-opened-final-v1-3",
+      "report": {
+        "status": "complete",
+        "scenario": "fictional_city_opt_in",
+        "config": {
+          "name": "Reserved City 3",
+          "map": "TXS",
+          "seed": 63,
+          "max_steps": 1800,
+          "target_speed_kmh": 18.0,
+          "lane_num": 2,
+          "lane_width": 3.5,
+          "traffic_density": 0.05,
+          "traffic_mode": "respawn",
+          "building_spacing_m": 22.0,
+          "building_clearance_m": 6.0,
+          "max_buildings": 100,
+          "video_stride": 2,
+          "video_fps": 10,
+          "ensure_clear_spawn": true
+        },
+        "controller": "city-cnn",
+        "traffic_seed": 2053,
+        "source_revision": "fe54b03327b14bcfc17a9a04b60c8abbee4d7ab1",
+        "benchmark_eligible": false,
+        "evidence_label": "trained city CNN; actual closed-loop simulation trial; inspect model_inputs",
+        "visual_buildings_have_collision_bodies": false,
+        "video_playback_speed": 2.0,
+        "limitations": "Unsignalized synthetic intersections; no pedestrian or traffic-safety qualification.",
+        "initial_spawn_protocol": {
+          "protocol": "reset-only exact body overlap repair; no safety halo or driving intervention",
+          "traffic_count_before": 8,
+          "traffic_count_after": 8,
+          "relocations": [
+            {
+              "from": [
+                10.0,
+                0.0
+              ],
+              "to": [
+                20.0,
+                0.0
+              ],
+              "lane_index": [
+                ">>",
+                ">>>",
+                1
+              ],
+              "length": 5.74,
+              "width": 2.3
+            }
+          ],
+          "initial_ego_overlap_after": false
+        },
+        "camera_calibration": {
+          "front_alignment": 0.9999999999999999,
+          "views": {
+            "left": {
+              "bearing_degrees_from_front": 60.00000124966919,
+              "field_of_view_degrees": [
+                90.0,
+                58.715511322021484
+              ],
+              "buffer_size": [
+                160,
+                90
+              ],
+              "parent_is_front_camera_parent": true
+            },
+            "right": {
+              "bearing_degrees_from_front": -59.99999840434598,
+              "field_of_view_degrees": [
+                90.0,
+                58.715511322021484
+              ],
+              "buffer_size": [
+                160,
+                90
+              ],
+              "parent_is_front_camera_parent": true
+            }
+          }
+        },
+        "blocks": [
+          {
+            "id": "I",
+            "pre_block_socket_index": null
+          },
+          {
+            "decrease_increase": 0,
+            "t_type": 0,
+            "radius": 10.0,
+            "change_lane_num": 0,
+            "id": "T",
+            "pre_block_socket_index": "0I-socket0"
+          },
+          {
+            "decrease_increase": 0,
+            "change_lane_num": 0,
+            "radius": 10.0,
+            "id": "X",
+            "pre_block_socket_index": "1T-socket2"
+          },
+          {
+            "length": 49.42854690551758,
+            "id": "S",
+            "pre_block_socket_index": "2X-socket2"
+          }
+        ],
+        "building_count": 39,
+        "min_building_lane_clearance_m": 6.267415511389089,
+        "source_sha256": {
+          "city.py": "e49929277c0519811194a2b500f5b846bd7ddf9ccea9508c923fe5d8d2d094a7",
+          "city_scene.py": "fa44c9df2ebdb5e36d5457c132be64f6c271dce8e31cf285ae7afc12cddf2308",
+          "city_spawn.py": "6e20d062c0fab57ba79db0b9fa156cd4e21391907c0c69975b4e666bfbce35e6"
+        },
+        "checkpoint": "results/city-learning/generalization-v1/model-dual-independent7/best.pt",
+        "checkpoint_sha256": "976eb4f48236cbfcc011af688d537e0e1e144905ac0689c0d1288f72959e6d46",
+        "steering_control": "Conv1D route CNN",
+        "longitudinal_control": "CNN target speed + P speed tracker",
+        "learned_control_mode": "target-speed",
+        "expert_controls_at_runtime": false,
+        "external_emergency_brake": false,
+        "model_inputs": [
+          "front/left/right RGB history",
+          "current_speed",
+          "navigation_instruction",
+          "route waypoint and curvature history",
+          "local planned lane points at 3,5,8,12,20m"
+        ],
+        "camera_only": false,
+        "local_route_uses_simulator_map_and_ego_pose": true,
+        "route_lane_preference": "outer legal lane; fixed before drive, no traffic-state input",
+        "planned_lane_index": 1,
+        "learned_stop_head": true,
+        "traffic_navigation_used": true,
+        "camera_views": [
+          "front",
+          "left",
+          "right"
+        ],
+        "rgb_history_offsets_s": [
+          -2.0,
+          -1.0,
+          -0.4,
+          -0.2,
+          0.0
+        ],
+        "navigation_aided": true,
+        "navigation_encoding": "current_and_backward_differences",
+        "policy_architecture": "ResidualLeftManeuverVisionCityCNN",
+        "outcome": "arrived",
+        "steps": 907,
+        "simulation_seconds": 90.7,
+        "final_route_completion": 0.9755006155538487,
+        "arrived": true,
+        "collision": false,
+        "off_road": false,
+        "max_active_traffic": 8,
+        "max_moving_traffic": 8,
+        "braking_decisions": 80,
+        "traffic_presence_verified": true,
+        "navigation_commands": {
+          "forward": 346,
+          "left": 561
+        },
+        "mean_speed_kmh": 8.85888276725753,
+        "observed_path_distance_m": 223.11192875053734,
+        "video_frames": 474,
+        "video_path": "/Users/adityamiriyala/Downloads/AI tools final project/ai-tools-final-project/results/city-learning/generalization-v1/dual-independent7-dev-opened-final-v1-3/run.mp4",
+        "elapsed_seconds": 157.38863787509035
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "id": "baseline-junction",
+        "config": "config/city-generalization/valid-start-v2/junction.json",
+        "traffic_seed": 1063
+      },
+      "run": "dual-independent7-dev-junction",
+      "report": {
+        "status": "complete",
+        "scenario": "fictional_city_opt_in",
+        "config": {
+          "name": "Junction District",
+          "map": "TXS",
+          "seed": 52,
+          "max_steps": 1800,
+          "target_speed_kmh": 18.0,
+          "lane_num": 2,
+          "lane_width": 3.5,
+          "traffic_density": 0.05,
+          "traffic_mode": "respawn",
+          "building_spacing_m": 22.0,
+          "building_clearance_m": 6.0,
+          "max_buildings": 100,
+          "video_stride": 2,
+          "video_fps": 10,
+          "ensure_clear_spawn": true
+        },
+        "controller": "city-cnn",
+        "traffic_seed": 1063,
+        "source_revision": "fe54b03327b14bcfc17a9a04b60c8abbee4d7ab1",
+        "benchmark_eligible": false,
+        "evidence_label": "trained city CNN; actual closed-loop simulation trial; inspect model_inputs",
+        "visual_buildings_have_collision_bodies": false,
+        "video_playback_speed": 2.0,
+        "limitations": "Unsignalized synthetic intersections; no pedestrian or traffic-safety qualification.",
+        "initial_spawn_protocol": {
+          "protocol": "reset-only exact body overlap repair; no safety halo or driving intervention",
+          "traffic_count_before": 8,
+          "traffic_count_after": 8,
+          "relocations": [],
+          "initial_ego_overlap_after": false
+        },
+        "camera_calibration": {
+          "front_alignment": 0.9999999999999999,
+          "views": {
+            "left": {
+              "bearing_degrees_from_front": 60.00000124966919,
+              "field_of_view_degrees": [
+                90.0,
+                58.715511322021484
+              ],
+              "buffer_size": [
+                160,
+                90
+              ],
+              "parent_is_front_camera_parent": true
+            },
+            "right": {
+              "bearing_degrees_from_front": -59.99999840434598,
+              "field_of_view_degrees": [
+                90.0,
+                58.715511322021484
+              ],
+              "buffer_size": [
+                160,
+                90
+              ],
+              "parent_is_front_camera_parent": true
+            }
+          }
+        },
+        "blocks": [
+          {
+            "id": "I",
+            "pre_block_socket_index": null
+          },
+          {
+            "t_type": 1,
+            "decrease_increase": 1,
+            "change_lane_num": 0,
+            "radius": 10.0,
+            "id": "T",
+            "pre_block_socket_index": "0I-socket0"
+          },
+          {
+            "decrease_increase": 0,
+            "change_lane_num": 0,
+            "radius": 10.0,
+            "id": "X",
+            "pre_block_socket_index": "1T-socket2"
+          },
+          {
+            "length": 68.28597259521484,
+            "id": "S",
+            "pre_block_socket_index": "2X-socket1"
+          }
+        ],
+        "building_count": 48,
+        "min_building_lane_clearance_m": 7.253729283845155,
+        "source_sha256": {
+          "city.py": "e49929277c0519811194a2b500f5b846bd7ddf9ccea9508c923fe5d8d2d094a7",
+          "city_scene.py": "fa44c9df2ebdb5e36d5457c132be64f6c271dce8e31cf285ae7afc12cddf2308",
+          "city_spawn.py": "6e20d062c0fab57ba79db0b9fa156cd4e21391907c0c69975b4e666bfbce35e6"
+        },
+        "checkpoint": "results/city-learning/generalization-v1/model-dual-independent7/best.pt",
+        "checkpoint_sha256": "976eb4f48236cbfcc011af688d537e0e1e144905ac0689c0d1288f72959e6d46",
+        "steering_control": "Conv1D route CNN",
+        "longitudinal_control": "CNN target speed + P speed tracker",
+        "learned_control_mode": "target-speed",
+        "expert_controls_at_runtime": false,
+        "external_emergency_brake": false,
+        "model_inputs": [
+          "front/left/right RGB history",
+          "current_speed",
+          "navigation_instruction",
+          "route waypoint and curvature history",
+          "local planned lane points at 3,5,8,12,20m"
+        ],
+        "camera_only": false,
+        "local_route_uses_simulator_map_and_ego_pose": true,
+        "route_lane_preference": "outer legal lane; fixed before drive, no traffic-state input",
+        "planned_lane_index": 1,
+        "learned_stop_head": true,
+        "traffic_navigation_used": true,
+        "camera_views": [
+          "front",
+          "left",
+          "right"
+        ],
+        "rgb_history_offsets_s": [
+          -2.0,
+          -1.0,
+          -0.4,
+          -0.2,
+          0.0
+        ],
+        "navigation_aided": true,
+        "navigation_encoding": "current_and_backward_differences",
+        "policy_architecture": "ResidualLeftManeuverVisionCityCNN",
+        "outcome": "arrived",
+        "steps": 995,
+        "simulation_seconds": 99.5,
+        "final_route_completion": 0.9790192252940623,
+        "arrived": true,
+        "collision": false,
+        "off_road": false,
+        "max_active_traffic": 8,
+        "max_moving_traffic": 8,
+        "braking_decisions": 84,
+        "traffic_presence_verified": true,
+        "navigation_commands": {
+          "forward": 671,
+          "left": 324
+        },
+        "mean_speed_kmh": 8.735749078375177,
+        "observed_path_distance_m": 241.3435088093097,
+        "video_frames": 518,
+        "video_path": "/Users/adityamiriyala/Downloads/AI tools final project/ai-tools-final-project/results/city-learning/generalization-v1/dual-independent7-dev-junction/run.mp4",
+        "elapsed_seconds": 164.37447045801673
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "id": "baseline-opened-final-v1-1",
+        "config": "config/city-generalization/valid-start-v2/reserved-1.json",
+        "traffic_seed": 2051
+      },
+      "run": "dual-independent7-dev-opened-final-v1-1",
+      "report": {
+        "status": "complete",
+        "scenario": "fictional_city_opt_in",
+        "config": {
+          "name": "Reserved City 1",
+          "map": "XST",
+          "seed": 61,
+          "max_steps": 1800,
+          "target_speed_kmh": 18.0,
+          "lane_num": 2,
+          "lane_width": 3.5,
+          "traffic_density": 0.05,
+          "traffic_mode": "respawn",
+          "building_spacing_m": 22.0,
+          "building_clearance_m": 6.0,
+          "max_buildings": 100,
+          "video_stride": 2,
+          "video_fps": 10,
+          "ensure_clear_spawn": true
+        },
+        "controller": "city-cnn",
+        "traffic_seed": 2051,
+        "source_revision": "fe54b03327b14bcfc17a9a04b60c8abbee4d7ab1",
+        "benchmark_eligible": false,
+        "evidence_label": "trained city CNN; actual closed-loop simulation trial; inspect model_inputs",
+        "visual_buildings_have_collision_bodies": false,
+        "video_playback_speed": 2.0,
+        "limitations": "Unsignalized synthetic intersections; no pedestrian or traffic-safety qualification.",
+        "initial_spawn_protocol": {
+          "protocol": "reset-only exact body overlap repair; no safety halo or driving intervention",
+          "traffic_count_before": 10,
+          "traffic_count_after": 10,
+          "relocations": [],
+          "initial_ego_overlap_after": false
+        },
+        "camera_calibration": {
+          "front_alignment": 0.9999999999999999,
+          "views": {
+            "left": {
+              "bearing_degrees_from_front": 60.00000124966919,
+              "field_of_view_degrees": [
+                90.0,
+                58.715511322021484
+              ],
+              "buffer_size": [
+                160,
+                90
+              ],
+              "parent_is_front_camera_parent": true
+            },
+            "right": {
+              "bearing_degrees_from_front": -59.99999840434598,
+              "field_of_view_degrees": [
+                90.0,
+                58.715511322021484
+              ],
+              "buffer_size": [
+                160,
+                90
+              ],
+              "parent_is_front_camera_parent": true
+            }
+          }
+        },
+        "blocks": [
+          {
+            "id": "I",
+            "pre_block_socket_index": null
+          },
+          {
+            "change_lane_num": 0,
+            "decrease_increase": 0,
+            "radius": 10.0,
+            "id": "X",
+            "pre_block_socket_index": "0I-socket0"
+          },
+          {
+            "length": 74.74689483642578,
+            "id": "S",
+            "pre_block_socket_index": "1X-socket2"
+          },
+          {
+            "decrease_increase": 1,
+            "change_lane_num": 0,
+            "t_type": 1,
+            "radius": 10.0,
+            "id": "T",
+            "pre_block_socket_index": "2S-socket0"
+          }
+        ],
+        "building_count": 51,
+        "min_building_lane_clearance_m": 7.9502077469357975,
+        "source_sha256": {
+          "city.py": "e49929277c0519811194a2b500f5b846bd7ddf9ccea9508c923fe5d8d2d094a7",
+          "city_scene.py": "fa44c9df2ebdb5e36d5457c132be64f6c271dce8e31cf285ae7afc12cddf2308",
+          "city_spawn.py": "6e20d062c0fab57ba79db0b9fa156cd4e21391907c0c69975b4e666bfbce35e6"
+        },
+        "checkpoint": "results/city-learning/generalization-v1/model-dual-independent7/best.pt",
+        "checkpoint_sha256": "976eb4f48236cbfcc011af688d537e0e1e144905ac0689c0d1288f72959e6d46",
+        "steering_control": "Conv1D route CNN",
+        "longitudinal_control": "CNN target speed + P speed tracker",
+        "learned_control_mode": "target-speed",
+        "expert_controls_at_runtime": false,
+        "external_emergency_brake": false,
+        "model_inputs": [
+          "front/left/right RGB history",
+          "current_speed",
+          "navigation_instruction",
+          "route waypoint and curvature history",
+          "local planned lane points at 3,5,8,12,20m"
+        ],
+        "camera_only": false,
+        "local_route_uses_simulator_map_and_ego_pose": true,
+        "route_lane_preference": "outer legal lane; fixed before drive, no traffic-state input",
+        "planned_lane_index": 1,
+        "learned_stop_head": true,
+        "traffic_navigation_used": true,
+        "camera_views": [
+          "front",
+          "left",
+          "right"
+        ],
+        "rgb_history_offsets_s": [
+          -2.0,
+          -1.0,
+          -0.4,
+          -0.2,
+          0.0
+        ],
+        "navigation_aided": true,
+        "navigation_encoding": "current_and_backward_differences",
+        "policy_architecture": "ResidualLeftManeuverVisionCityCNN",
+        "outcome": "arrived",
+        "steps": 816,
+        "simulation_seconds": 81.60000000000001,
+        "final_route_completion": 0.9803817397448021,
+        "arrived": true,
+        "collision": false,
+        "off_road": false,
+        "max_active_traffic": 10,
+        "max_moving_traffic": 10,
+        "braking_decisions": 68,
+        "traffic_presence_verified": true,
+        "navigation_commands": {
+          "forward": 259,
+          "left": 258,
+          "right": 299
+        },
+        "mean_speed_kmh": 10.240577127060943,
+        "observed_path_distance_m": 232.1026514961943,
+        "video_frames": 428,
+        "video_path": "/Users/adityamiriyala/Downloads/AI tools final project/ai-tools-final-project/results/city-learning/generalization-v1/dual-independent7-dev-opened-final-v1-1/run.mp4",
+        "elapsed_seconds": 144.49323816702235
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "id": "baseline-meridian-traffic-1051",
+        "config": "config/city-generalization/valid-start-v2/meridian.json",
+        "traffic_seed": 1051
+      },
+      "run": "dual-independent7-dev-meridian-traffic-1051",
+      "report": {
+        "status": "complete",
+        "scenario": "fictional_city_opt_in",
+        "config": {
+          "name": "Meridian District",
+          "map": "XST",
+          "seed": 30,
+          "max_steps": 1800,
+          "target_speed_kmh": 18.0,
+          "lane_num": 2,
+          "lane_width": 3.5,
+          "traffic_density": 0.05,
+          "traffic_mode": "respawn",
+          "building_spacing_m": 22.0,
+          "building_clearance_m": 6.0,
+          "max_buildings": 100,
+          "video_stride": 2,
+          "video_fps": 10,
+          "ensure_clear_spawn": true
+        },
+        "controller": "city-cnn",
+        "traffic_seed": 1051,
+        "source_revision": "fe54b03327b14bcfc17a9a04b60c8abbee4d7ab1",
+        "benchmark_eligible": false,
+        "evidence_label": "trained city CNN; actual closed-loop simulation trial; inspect model_inputs",
+        "visual_buildings_have_collision_bodies": false,
+        "video_playback_speed": 2.0,
+        "limitations": "Unsignalized synthetic intersections; no pedestrian or traffic-safety qualification.",
+        "initial_spawn_protocol": {
+          "protocol": "reset-only exact body overlap repair; no safety halo or driving intervention",
+          "traffic_count_before": 10,
+          "traffic_count_after": 10,
+          "relocations": [],
+          "initial_ego_overlap_after": false
+        },
+        "camera_calibration": {
+          "front_alignment": 0.9999999999999999,
+          "views": {
+            "left": {
+              "bearing_degrees_from_front": 60.00000124966919,
+              "field_of_view_degrees": [
+                90.0,
+                58.715511322021484
+              ],
+              "buffer_size": [
+                160,
+                90
+              ],
+              "parent_is_front_camera_parent": true
+            },
+            "right": {
+              "bearing_degrees_from_front": -59.99999840434598,
+              "field_of_view_degrees": [
+                90.0,
+                58.715511322021484
+              ],
+              "buffer_size": [
+                160,
+                90
+              ],
+              "parent_is_front_camera_parent": true
+            }
+          }
+        },
+        "blocks": [
+          {
+            "id": "I",
+            "pre_block_socket_index": null
+          },
+          {
+            "radius": 10.0,
+            "change_lane_num": 0,
+            "decrease_increase": 1,
+            "id": "X",
+            "pre_block_socket_index": "0I-socket0"
+          },
+          {
+            "length": 46.69452667236328,
+            "id": "S",
+            "pre_block_socket_index": "1X-socket2"
+          },
+          {
+            "radius": 10.0,
+            "change_lane_num": 0,
+            "t_type": 1,
+            "decrease_increase": 1,
+            "id": "T",
+            "pre_block_socket_index": "2S-socket0"
+          }
+        ],
+        "building_count": 46,
+        "min_building_lane_clearance_m": 6.05206610187226,
+        "source_sha256": {
+          "city.py": "e49929277c0519811194a2b500f5b846bd7ddf9ccea9508c923fe5d8d2d094a7",
+          "city_scene.py": "fa44c9df2ebdb5e36d5457c132be64f6c271dce8e31cf285ae7afc12cddf2308",
+          "city_spawn.py": "6e20d062c0fab57ba79db0b9fa156cd4e21391907c0c69975b4e666bfbce35e6"
+        },
+        "checkpoint": "results/city-learning/generalization-v1/model-dual-independent7/best.pt",
+        "checkpoint_sha256": "976eb4f48236cbfcc011af688d537e0e1e144905ac0689c0d1288f72959e6d46",
+        "steering_control": "Conv1D route CNN",
+        "longitudinal_control": "CNN target speed + P speed tracker",
+        "learned_control_mode": "target-speed",
+        "expert_controls_at_runtime": false,
+        "external_emergency_brake": false,
+        "model_inputs": [
+          "front/left/right RGB history",
+          "current_speed",
+          "navigation_instruction",
+          "route waypoint and curvature history",
+          "local planned lane points at 3,5,8,12,20m"
+        ],
+        "camera_only": false,
+        "local_route_uses_simulator_map_and_ego_pose": true,
+        "route_lane_preference": "outer legal lane; fixed before drive, no traffic-state input",
+        "planned_lane_index": 1,
+        "learned_stop_head": true,
+        "traffic_navigation_used": true,
+        "camera_views": [
+          "front",
+          "left",
+          "right"
+        ],
+        "rgb_history_offsets_s": [
+          -2.0,
+          -1.0,
+          -0.4,
+          -0.2,
+          0.0
+        ],
+        "navigation_aided": true,
+        "navigation_encoding": "current_and_backward_differences",
+        "policy_architecture": "ResidualLeftManeuverVisionCityCNN",
+        "outcome": "arrived",
+        "steps": 791,
+        "simulation_seconds": 79.10000000000001,
+        "final_route_completion": 0.9772372058205003,
+        "arrived": true,
+        "collision": false,
+        "off_road": false,
+        "max_active_traffic": 10,
+        "max_moving_traffic": 10,
+        "braking_decisions": 99,
+        "traffic_presence_verified": true,
+        "navigation_commands": {
+          "forward": 264,
+          "left": 289,
+          "right": 238
+        },
+        "mean_speed_kmh": 9.295190858873044,
+        "observed_path_distance_m": 204.10848885326897,
+        "video_frames": 416,
+        "video_path": "/Users/adityamiriyala/Downloads/AI tools final project/ai-tools-final-project/results/city-learning/generalization-v1/dual-independent7-dev-meridian-traffic-1051/run.mp4",
+        "elapsed_seconds": 135.12565425003413
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "id": "baseline-meridian-traffic-1052",
+        "config": "config/city-generalization/valid-start-v2/meridian.json",
+        "traffic_seed": 1052
+      },
+      "run": "dual-independent7-dev-meridian-traffic-1052",
+      "report": {
+        "status": "complete",
+        "scenario": "fictional_city_opt_in",
+        "config": {
+          "name": "Meridian District",
+          "map": "XST",
+          "seed": 30,
+          "max_steps": 1800,
+          "target_speed_kmh": 18.0,
+          "lane_num": 2,
+          "lane_width": 3.5,
+          "traffic_density": 0.05,
+          "traffic_mode": "respawn",
+          "building_spacing_m": 22.0,
+          "building_clearance_m": 6.0,
+          "max_buildings": 100,
+          "video_stride": 2,
+          "video_fps": 10,
+          "ensure_clear_spawn": true
+        },
+        "controller": "city-cnn",
+        "traffic_seed": 1052,
+        "source_revision": "fe54b03327b14bcfc17a9a04b60c8abbee4d7ab1",
+        "benchmark_eligible": false,
+        "evidence_label": "trained city CNN; actual closed-loop simulation trial; inspect model_inputs",
+        "visual_buildings_have_collision_bodies": false,
+        "video_playback_speed": 2.0,
+        "limitations": "Unsignalized synthetic intersections; no pedestrian or traffic-safety qualification.",
+        "initial_spawn_protocol": {
+          "protocol": "reset-only exact body overlap repair; no safety halo or driving intervention",
+          "traffic_count_before": 10,
+          "traffic_count_after": 10,
+          "relocations": [],
+          "initial_ego_overlap_after": false
+        },
+        "camera_calibration": {
+          "front_alignment": 0.9999999999999999,
+          "views": {
+            "left": {
+              "bearing_degrees_from_front": 60.00000124966919,
+              "field_of_view_degrees": [
+                90.0,
+                58.715511322021484
+              ],
+              "buffer_size": [
+                160,
+                90
+              ],
+              "parent_is_front_camera_parent": true
+            },
+            "right": {
+              "bearing_degrees_from_front": -59.99999840434598,
+              "field_of_view_degrees": [
+                90.0,
+                58.715511322021484
+              ],
+              "buffer_size": [
+                160,
+                90
+              ],
+              "parent_is_front_camera_parent": true
+            }
+          }
+        },
+        "blocks": [
+          {
+            "id": "I",
+            "pre_block_socket_index": null
+          },
+          {
+            "change_lane_num": 0,
+            "decrease_increase": 1,
+            "radius": 10.0,
+            "id": "X",
+            "pre_block_socket_index": "0I-socket0"
+          },
+          {
+            "length": 46.69452667236328,
+            "id": "S",
+            "pre_block_socket_index": "1X-socket2"
+          },
+          {
+            "change_lane_num": 0,
+            "decrease_increase": 1,
+            "t_type": 1,
+            "radius": 10.0,
+            "id": "T",
+            "pre_block_socket_index": "2S-socket0"
+          }
+        ],
+        "building_count": 46,
+        "min_building_lane_clearance_m": 6.05206610187226,
+        "source_sha256": {
+          "city.py": "e49929277c0519811194a2b500f5b846bd7ddf9ccea9508c923fe5d8d2d094a7",
+          "city_scene.py": "fa44c9df2ebdb5e36d5457c132be64f6c271dce8e31cf285ae7afc12cddf2308",
+          "city_spawn.py": "6e20d062c0fab57ba79db0b9fa156cd4e21391907c0c69975b4e666bfbce35e6"
+        },
+        "checkpoint": "results/city-learning/generalization-v1/model-dual-independent7/best.pt",
+        "checkpoint_sha256": "976eb4f48236cbfcc011af688d537e0e1e144905ac0689c0d1288f72959e6d46",
+        "steering_control": "Conv1D route CNN",
+        "longitudinal_control": "CNN target speed + P speed tracker",
+        "learned_control_mode": "target-speed",
+        "expert_controls_at_runtime": false,
+        "external_emergency_brake": false,
+        "model_inputs": [
+          "front/left/right RGB history",
+          "current_speed",
+          "navigation_instruction",
+          "route waypoint and curvature history",
+          "local planned lane points at 3,5,8,12,20m"
+        ],
+        "camera_only": false,
+        "local_route_uses_simulator_map_and_ego_pose": true,
+        "route_lane_preference": "outer legal lane; fixed before drive, no traffic-state input",
+        "planned_lane_index": 1,
+        "learned_stop_head": true,
+        "traffic_navigation_used": true,
+        "camera_views": [
+          "front",
+          "left",
+          "right"
+        ],
+        "rgb_history_offsets_s": [
+          -2.0,
+          -1.0,
+          -0.4,
+          -0.2,
+          0.0
+        ],
+        "navigation_aided": true,
+        "navigation_encoding": "current_and_backward_differences",
+        "policy_architecture": "ResidualLeftManeuverVisionCityCNN",
+        "outcome": "arrived",
+        "steps": 796,
+        "simulation_seconds": 79.60000000000001,
+        "final_route_completion": 0.9782605930247065,
+        "arrived": true,
+        "collision": false,
+        "off_road": false,
+        "max_active_traffic": 10,
+        "max_moving_traffic": 10,
+        "braking_decisions": 94,
+        "traffic_presence_verified": true,
+        "navigation_commands": {
+          "forward": 269,
+          "left": 215,
+          "right": 312
+        },
+        "mean_speed_kmh": 9.250797464527944,
+        "observed_path_distance_m": 204.37960756789974,
+        "video_frames": 418,
+        "video_path": "/Users/adityamiriyala/Downloads/AI tools final project/ai-tools-final-project/results/city-learning/generalization-v1/dual-independent7-dev-meridian-traffic-1052/run.mp4",
+        "elapsed_seconds": 149.39207395899575
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "id": "baseline-meridian-traffic-1053",
+        "config": "config/city-generalization/valid-start-v2/meridian.json",
+        "traffic_seed": 1053
+      },
+      "run": "dual-independent7-dev-meridian-traffic-1053",
+      "report": {
+        "status": "complete",
+        "scenario": "fictional_city_opt_in",
+        "config": {
+          "name": "Meridian District",
+          "map": "XST",
+          "seed": 30,
+          "max_steps": 1800,
+          "target_speed_kmh": 18.0,
+          "lane_num": 2,
+          "lane_width": 3.5,
+          "traffic_density": 0.05,
+          "traffic_mode": "respawn",
+          "building_spacing_m": 22.0,
+          "building_clearance_m": 6.0,
+          "max_buildings": 100,
+          "video_stride": 2,
+          "video_fps": 10,
+          "ensure_clear_spawn": true
+        },
+        "controller": "city-cnn",
+        "traffic_seed": 1053,
+        "source_revision": "fe54b03327b14bcfc17a9a04b60c8abbee4d7ab1",
+        "benchmark_eligible": false,
+        "evidence_label": "trained city CNN; actual closed-loop simulation trial; inspect model_inputs",
+        "visual_buildings_have_collision_bodies": false,
+        "video_playback_speed": 2.0,
+        "limitations": "Unsignalized synthetic intersections; no pedestrian or traffic-safety qualification.",
+        "initial_spawn_protocol": {
+          "protocol": "reset-only exact body overlap repair; no safety halo or driving intervention",
+          "traffic_count_before": 10,
+          "traffic_count_after": 10,
+          "relocations": [],
+          "initial_ego_overlap_after": false
+        },
+        "camera_calibration": {
+          "front_alignment": 0.9999999999999999,
+          "views": {
+            "left": {
+              "bearing_degrees_from_front": 60.00000124966919,
+              "field_of_view_degrees": [
+                90.0,
+                58.715511322021484
+              ],
+              "buffer_size": [
+                160,
+                90
+              ],
+              "parent_is_front_camera_parent": true
+            },
+            "right": {
+              "bearing_degrees_from_front": -59.99999840434598,
+              "field_of_view_degrees": [
+                90.0,
+                58.715511322021484
+              ],
+              "buffer_size": [
+                160,
+                90
+              ],
+              "parent_is_front_camera_parent": true
+            }
+          }
+        },
+        "blocks": [
+          {
+            "id": "I",
+            "pre_block_socket_index": null
+          },
+          {
+            "radius": 10.0,
+            "decrease_increase": 1,
+            "change_lane_num": 0,
+            "id": "X",
+            "pre_block_socket_index": "0I-socket0"
+          },
+          {
+            "length": 46.69452667236328,
+            "id": "S",
+            "pre_block_socket_index": "1X-socket2"
+          },
+          {
+            "radius": 10.0,
+            "decrease_increase": 1,
+            "change_lane_num": 0,
+            "t_type": 1,
+            "id": "T",
+            "pre_block_socket_index": "2S-socket0"
+          }
+        ],
+        "building_count": 46,
+        "min_building_lane_clearance_m": 6.05206610187226,
+        "source_sha256": {
+          "city.py": "e49929277c0519811194a2b500f5b846bd7ddf9ccea9508c923fe5d8d2d094a7",
+          "city_scene.py": "fa44c9df2ebdb5e36d5457c132be64f6c271dce8e31cf285ae7afc12cddf2308",
+          "city_spawn.py": "6e20d062c0fab57ba79db0b9fa156cd4e21391907c0c69975b4e666bfbce35e6"
+        },
+        "checkpoint": "results/city-learning/generalization-v1/model-dual-independent7/best.pt",
+        "checkpoint_sha256": "976eb4f48236cbfcc011af688d537e0e1e144905ac0689c0d1288f72959e6d46",
+        "steering_control": "Conv1D route CNN",
+        "longitudinal_control": "CNN target speed + P speed tracker",
+        "learned_control_mode": "target-speed",
+        "expert_controls_at_runtime": false,
+        "external_emergency_brake": false,
+        "model_inputs": [
+          "front/left/right RGB history",
+          "current_speed",
+          "navigation_instruction",
+          "route waypoint and curvature history",
+          "local planned lane points at 3,5,8,12,20m"
+        ],
+        "camera_only": false,
+        "local_route_uses_simulator_map_and_ego_pose": true,
+        "route_lane_preference": "outer legal lane; fixed before drive, no traffic-state input",
+        "planned_lane_index": 1,
+        "learned_stop_head": true,
+        "traffic_navigation_used": true,
+        "camera_views": [
+          "front",
+          "left",
+          "right"
+        ],
+        "rgb_history_offsets_s": [
+          -2.0,
+          -1.0,
+          -0.4,
+          -0.2,
+          0.0
+        ],
+        "navigation_aided": true,
+        "navigation_encoding": "current_and_backward_differences",
+        "policy_architecture": "ResidualLeftManeuverVisionCityCNN",
+        "outcome": "arrived",
+        "steps": 843,
+        "simulation_seconds": 84.30000000000001,
+        "final_route_completion": 0.9779248899506755,
+        "arrived": true,
+        "collision": false,
+        "off_road": false,
+        "max_active_traffic": 10,
+        "max_moving_traffic": 10,
+        "braking_decisions": 114,
+        "traffic_presence_verified": true,
+        "navigation_commands": {
+          "forward": 275,
+          "left": 296,
+          "right": 272
+        },
+        "mean_speed_kmh": 8.735528461422694,
+        "observed_path_distance_m": 204.30254158070701,
+        "video_frames": 442,
+        "video_path": "/Users/adityamiriyala/Downloads/AI tools final project/ai-tools-final-project/results/city-learning/generalization-v1/dual-independent7-dev-meridian-traffic-1053/run.mp4",
+        "elapsed_seconds": 142.09938825003337
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "id": "regression-meridian-known30",
+        "config": "config/city-generalization/valid-start-v2/meridian.json",
+        "traffic_seed": 30
+      },
+      "run": "dual-independent7-dev-regression-meridian-known30",
+      "report": {
+        "status": "complete",
+        "scenario": "fictional_city_opt_in",
+        "config": {
+          "name": "Meridian District",
+          "map": "XST",
+          "seed": 30,
+          "max_steps": 1800,
+          "target_speed_kmh": 18.0,
+          "lane_num": 2,
+          "lane_width": 3.5,
+          "traffic_density": 0.05,
+          "traffic_mode": "respawn",
+          "building_spacing_m": 22.0,
+          "building_clearance_m": 6.0,
+          "max_buildings": 100,
+          "video_stride": 2,
+          "video_fps": 10,
+          "ensure_clear_spawn": true
+        },
+        "controller": "city-cnn",
+        "traffic_seed": 30,
+        "source_revision": "fe54b03327b14bcfc17a9a04b60c8abbee4d7ab1",
+        "benchmark_eligible": false,
+        "evidence_label": "trained city CNN; actual closed-loop simulation trial; inspect model_inputs",
+        "visual_buildings_have_collision_bodies": false,
+        "video_playback_speed": 2.0,
+        "limitations": "Unsignalized synthetic intersections; no pedestrian or traffic-safety qualification.",
+        "initial_spawn_protocol": {
+          "protocol": "reset-only exact body overlap repair; no safety halo or driving intervention",
+          "traffic_count_before": 10,
+          "traffic_count_after": 10,
+          "relocations": [],
+          "initial_ego_overlap_after": false
+        },
+        "camera_calibration": {
+          "front_alignment": 0.9999999999999999,
+          "views": {
+            "left": {
+              "bearing_degrees_from_front": 60.00000124966919,
+              "field_of_view_degrees": [
+                90.0,
+                58.715511322021484
+              ],
+              "buffer_size": [
+                160,
+                90
+              ],
+              "parent_is_front_camera_parent": true
+            },
+            "right": {
+              "bearing_degrees_from_front": -59.99999840434598,
+              "field_of_view_degrees": [
+                90.0,
+                58.715511322021484
+              ],
+              "buffer_size": [
+                160,
+                90
+              ],
+              "parent_is_front_camera_parent": true
+            }
+          }
+        },
+        "blocks": [
+          {
+            "id": "I",
+            "pre_block_socket_index": null
+          },
+          {
+            "radius": 10.0,
+            "decrease_increase": 1,
+            "change_lane_num": 0,
+            "id": "X",
+            "pre_block_socket_index": "0I-socket0"
+          },
+          {
+            "length": 46.69452667236328,
+            "id": "S",
+            "pre_block_socket_index": "1X-socket2"
+          },
+          {
+            "radius": 10.0,
+            "t_type": 1,
+            "decrease_increase": 1,
+            "change_lane_num": 0,
+            "id": "T",
+            "pre_block_socket_index": "2S-socket0"
+          }
+        ],
+        "building_count": 46,
+        "min_building_lane_clearance_m": 6.05206610187226,
+        "source_sha256": {
+          "city.py": "e49929277c0519811194a2b500f5b846bd7ddf9ccea9508c923fe5d8d2d094a7",
+          "city_scene.py": "fa44c9df2ebdb5e36d5457c132be64f6c271dce8e31cf285ae7afc12cddf2308",
+          "city_spawn.py": "6e20d062c0fab57ba79db0b9fa156cd4e21391907c0c69975b4e666bfbce35e6"
+        },
+        "checkpoint": "results/city-learning/generalization-v1/model-dual-independent7/best.pt",
+        "checkpoint_sha256": "976eb4f48236cbfcc011af688d537e0e1e144905ac0689c0d1288f72959e6d46",
+        "steering_control": "Conv1D route CNN",
+        "longitudinal_control": "CNN target speed + P speed tracker",
+        "learned_control_mode": "target-speed",
+        "expert_controls_at_runtime": false,
+        "external_emergency_brake": false,
+        "model_inputs": [
+          "front/left/right RGB history",
+          "current_speed",
+          "navigation_instruction",
+          "route waypoint and curvature history",
+          "local planned lane points at 3,5,8,12,20m"
+        ],
+        "camera_only": false,
+        "local_route_uses_simulator_map_and_ego_pose": true,
+        "route_lane_preference": "outer legal lane; fixed before drive, no traffic-state input",
+        "planned_lane_index": 1,
+        "learned_stop_head": true,
+        "traffic_navigation_used": true,
+        "camera_views": [
+          "front",
+          "left",
+          "right"
+        ],
+        "rgb_history_offsets_s": [
+          -2.0,
+          -1.0,
+          -0.4,
+          -0.2,
+          0.0
+        ],
+        "navigation_aided": true,
+        "navigation_encoding": "current_and_backward_differences",
+        "policy_architecture": "ResidualLeftManeuverVisionCityCNN",
+        "outcome": "crash",
+        "steps": 437,
+        "simulation_seconds": 43.7,
+        "final_route_completion": 0.28159927432349297,
+        "arrived": false,
+        "collision": true,
+        "off_road": false,
+        "max_active_traffic": 10,
+        "max_moving_traffic": 10,
+        "braking_decisions": 47,
+        "traffic_presence_verified": true,
+        "navigation_commands": {
+          "forward": 22,
+          "left": 415
+        },
+        "mean_speed_kmh": 4.805145570959693,
+        "observed_path_distance_m": 58.09202245621028,
+        "video_frames": 239,
+        "video_path": "/Users/adityamiriyala/Downloads/AI tools final project/ai-tools-final-project/results/city-learning/generalization-v1/dual-independent7-dev-regression-meridian-known30/run.mp4",
+        "elapsed_seconds": 75.17208891699556
+      },
+      "passed": false
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Reserved City 71",
+  "map": "XST",
+  "seed": 71,
+  "max_steps": 1800,
+  "target_speed_kmh": 18.0,
+  "lane_num": 2,
+  "lane_width": 3.5,
+  "traffic_density": 0.0,
+  "building_spacing_m": 22.0,
+  "building_clearance_m": 6.0,
+  "max_buildings": 100,
+  "video_stride": 2,
+  "video_fps": 10
+}

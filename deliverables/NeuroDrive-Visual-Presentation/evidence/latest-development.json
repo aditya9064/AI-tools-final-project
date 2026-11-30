@@ -1,0 +1,243 @@
+{
+  "checkpoint": "results/city-learning/generalization-v1/model-dual-allpixel12-epoch6/best.pt",
+  "sha256": "b8d4fa091db7ead2a2543a90f0227edd56c87946d729d1c39254a5585081da13",
+  "passed": false,
+  "expected_cases": 15,
+  "skipped_cases": [
+    {
+      "id": "baseline-meridian-validation-9911",
+      "config": "config/city-generalization/valid-start-v2/meridian.json",
+      "traffic_seed": 9911
+    },
+    {
+      "id": "baseline-meridian-validation-9913",
+      "config": "config/city-generalization/valid-start-v2/meridian.json",
+      "traffic_seed": 9913
+    },
+    {
+      "id": "baseline-market",
+      "config": "config/city-generalization/valid-start-v2/market.json",
+      "traffic_seed": 1062
+    },
+    {
+      "id": "baseline-opened-final-v2-1",
+      "config": "config/city-generalization/valid-start-v2/reserved-v2-1.json",
+      "traffic_seed": 3051
+    },
+    {
+      "id": "baseline-opened-final-v2-2",
+      "config": "config/city-generalization/valid-start-v2/reserved-v2-2.json",
+      "traffic_seed": 3052
+    },
+    {
+      "id": "baseline-opened-final-v1-2",
+      "config": "config/city-generalization/valid-start-v2/reserved-2.json",
+      "traffic_seed": 2052
+    },
+    {
+      "id": "baseline-canal",
+      "config": "config/city-generalization/valid-start-v2/canal.json",
+      "traffic_seed": 1061
+    },
+    {
+      "id": "baseline-opened-final-v2-3",
+      "config": "config/city-generalization/valid-start-v2/reserved-v2-3.json",
+      "traffic_seed": 3053
+    },
+    {
+      "id": "baseline-opened-final-v1-3",
+      "config": "config/city-generalization/valid-start-v2/reserved-3.json",
+      "traffic_seed": 2053
+    },
+    {
+      "id": "baseline-junction",
+      "config": "config/city-generalization/valid-start-v2/junction.json",
+      "traffic_seed": 1063
+    },
+    {
+      "id": "baseline-opened-final-v1-1",
+      "config": "config/city-generalization/valid-start-v2/reserved-1.json",
+      "traffic_seed": 2051
+    },
+    {
+      "id": "baseline-meridian-traffic-1051",
+      "config": "config/city-generalization/valid-start-v2/meridian.json",
+      "traffic_seed": 1051
+    },
+    {
+      "id": "baseline-meridian-traffic-1052",
+      "config": "config/city-generalization/valid-start-v2/meridian.json",
+      "traffic_seed": 1052
+    },
+    {
+      "id": "baseline-meridian-traffic-1053",
+      "config": "config/city-generalization/valid-start-v2/meridian.json",
+      "traffic_seed": 1053
+    }
+  ],
+  "cases": [
+    {
+      "case": {
+        "id": "regression-meridian-known30",
+        "config": "config/city-generalization/valid-start-v2/meridian.json",
+        "traffic_seed": 30
+      },
+      "run": "dual-allpixel12-epoch6-dev-regression-meridian-known30",
+      "report": {
+        "status": "complete",
+        "scenario": "fictional_city_opt_in",
+        "config": {
+          "name": "Meridian District",
+          "map": "XST",
+          "seed": 30,
+          "max_steps": 1800,
+          "target_speed_kmh": 18.0,
+          "lane_num": 2,
+          "lane_width": 3.5,
+          "traffic_density": 0.05,
+          "traffic_mode": "respawn",
+          "building_spacing_m": 22.0,
+          "building_clearance_m": 6.0,
+          "max_buildings": 100,
+          "video_stride": 2,
+          "video_fps": 10,
+          "ensure_clear_spawn": true
+        },
+        "controller": "city-cnn",
+        "traffic_seed": 30,
+        "source_revision": "fe54b03327b14bcfc17a9a04b60c8abbee4d7ab1",
+        "benchmark_eligible": false,
+        "evidence_label": "trained city CNN; actual closed-loop simulation trial; inspect model_inputs",
+        "visual_buildings_have_collision_bodies": false,
+        "video_playback_speed": 2.0,
+        "limitations": "Unsignalized synthetic intersections; no pedestrian or traffic-safety qualification.",
+        "initial_spawn_protocol": {
+          "protocol": "reset-only exact body overlap repair; no safety halo or driving intervention",
+          "traffic_count_before": 10,
+          "traffic_count_after": 10,
+          "relocations": [],
+          "initial_ego_overlap_after": false
+        },
+        "camera_calibration": {
+          "front_alignment": 0.9999999999999999,
+          "views": {
+            "left": {
+              "bearing_degrees_from_front": 60.00000124966919,
+              "field_of_view_degrees": [
+                90.0,
+                58.715511322021484
+              ],
+              "buffer_size": [
+                160,
+                90
+              ],
+              "parent_is_front_camera_parent": true
+            },
+            "right": {
+              "bearing_degrees_from_front": -59.99999840434598,
+              "field_of_view_degrees": [
+                90.0,
+                58.715511322021484
+              ],
+              "buffer_size": [
+                160,
+                90
+              ],
+              "parent_is_front_camera_parent": true
+            }
+          }
+        },
+        "blocks": [
+          {
+            "id": "I",
+            "pre_block_socket_index": null
+          },
+          {
+            "radius": 10.0,
+            "change_lane_num": 0,
+            "decrease_increase": 1,
+            "id": "X",
+            "pre_block_socket_index": "0I-socket0"
+          },
+          {
+            "length": 46.69452667236328,
+            "id": "S",
+            "pre_block_socket_index": "1X-socket2"
+          },
+          {
+            "radius": 10.0,
+            "change_lane_num": 0,
+            "t_type": 1,
+            "decrease_increase": 1,
+            "id": "T",
+            "pre_block_socket_index": "2S-socket0"
+          }
+        ],
+        "building_count": 46,
+        "min_building_lane_clearance_m": 6.05206610187226,
+        "source_sha256": {
+          "city.py": "e49929277c0519811194a2b500f5b846bd7ddf9ccea9508c923fe5d8d2d094a7",
+          "city_scene.py": "fa44c9df2ebdb5e36d5457c132be64f6c271dce8e31cf285ae7afc12cddf2308",
+          "city_spawn.py": "6e20d062c0fab57ba79db0b9fa156cd4e21391907c0c69975b4e666bfbce35e6"
+        },
+        "checkpoint": "results/city-learning/generalization-v1/model-dual-allpixel12-epoch6/best.pt",
+        "checkpoint_sha256": "b8d4fa091db7ead2a2543a90f0227edd56c87946d729d1c39254a5585081da13",
+        "steering_control": "Conv1D route CNN",
+        "longitudinal_control": "CNN target speed + P speed tracker",
+        "learned_control_mode": "target-speed",
+        "expert_controls_at_runtime": false,
+        "external_emergency_brake": false,
+        "model_inputs": [
+          "front/left/right RGB history",
+          "current_speed",
+          "navigation_instruction",
+          "route waypoint and curvature history",
+          "local planned lane points at 3,5,8,12,20m"
+        ],
+        "camera_only": false,
+        "local_route_uses_simulator_map_and_ego_pose": true,
+        "route_lane_preference": "outer legal lane; fixed before drive, no traffic-state input",
+        "planned_lane_index": 1,
+        "learned_stop_head": true,
+        "traffic_navigation_used": true,
+        "camera_views": [
+          "front",
+          "left",
+          "right"
+        ],
+        "rgb_history_offsets_s": [
+          -2.0,
+          -1.0,
+          -0.4,
+          -0.2,
+          0.0
+        ],
+        "navigation_aided": true,
+        "navigation_encoding": "current_and_backward_differences",
+        "policy_architecture": "WideAllManeuverVisionCityCNN",
+        "outcome": "crash",
+        "steps": 897,
+        "simulation_seconds": 89.7,
+        "final_route_completion": 0.8677673855576666,
+        "arrived": false,
+        "collision": true,
+        "off_road": false,
+        "max_active_traffic": 10,
+        "max_moving_traffic": 10,
+        "braking_decisions": 148,
+        "traffic_presence_verified": true,
+        "navigation_commands": {
+          "forward": 188,
+          "left": 340,
+          "right": 369
+        },
+        "mean_speed_kmh": 7.269502815953842,
+        "observed_path_distance_m": 180.84393385018214,
+        "video_frames": 469,
+        "video_path": "/Users/adityamiriyala/Downloads/AI tools final project/ai-tools-final-project/results/city-learning/generalization-v1/dual-allpixel12-epoch6-dev-regression-meridian-known30/run.mp4",
+        "elapsed_seconds": 165.85128083406016
+      },
+      "passed": false
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "baseline_checkpoint": "results/city-learning/model-v4/epoch-40.pt",
+  "baseline_cases": [
+    {
+      "id": "baseline-opened-final-v2-2",
+      "config": "config/city-generalization/valid-start-v2/reserved-v2-2.json",
+      "traffic_seed": 3052
+    },
+    {
+      "id": "baseline-opened-final-v2-3",
+      "config": "config/city-generalization/valid-start-v2/reserved-v2-3.json",
+      "traffic_seed": 3053
+    },
+    {
+      "id": "baseline-market",
+      "config": "config/city-generalization/valid-start-v2/market.json",
+      "traffic_seed": 1062
+    },
+    {
+      "id": "baseline-opened-final-v1-3",
+      "config": "config/city-generalization/valid-start-v2/reserved-3.json",
+      "traffic_seed": 2053
+    },
+    {
+      "id": "baseline-opened-final-v1-2",
+      "config": "config/city-generalization/valid-start-v2/reserved-2.json",
+      "traffic_seed": 2052
+    },
+    {
+      "id": "baseline-junction",
+      "config": "config/city-generalization/valid-start-v2/junction.json",
+      "traffic_seed": 1063
+    },
+    {
+      "id": "baseline-opened-final-v2-1",
+      "config": "config/city-generalization/valid-start-v2/reserved-v2-1.json",
+      "traffic_seed": 3051
+    },
+    {
+      "id": "baseline-opened-final-v1-1",
+      "config": "config/city-generalization/valid-start-v2/reserved-1.json",
+      "traffic_seed": 2051
+    },
+    {
+      "id": "baseline-canal",
+      "config": "config/city-generalization/valid-start-v2/canal.json",
+      "traffic_seed": 1061
+    },
+    {
+      "id": "baseline-meridian-traffic-1051",
+      "config": "config/city-generalization/valid-start-v2/meridian.json",
+      "traffic_seed": 1051
+    },
+    {
+      "id": "baseline-meridian-traffic-1052",
+      "config": "config/city-generalization/valid-start-v2/meridian.json",
+      "traffic_seed": 1052
+    },
+    {
+      "id": "baseline-meridian-traffic-1053",
+      "config": "config/city-generalization/valid-start-v2/meridian.json",
+      "traffic_seed": 1053
+    }
+  ],
+  "gate": "All thirteen valid-start development cases must arrive natively on the same frozen CNN, with moving light traffic and no collision, offroad, expert controls or emergency override. Then open the three untouched v3 final cases once.",
+  "after_failure": "Opened cases become development only. Train on separate episodes and use a new untouched final route/traffic suite.",
+  "reserved_final": [
+    {
+      "map": "XST",
+      "map_seed": 81,
+      "traffic_seed": 4051,
+      "config": "config/city-generalization/valid-start-v3/reserved-v3-1.json"
+    },
+    {
+      "map": "XSXT",
+      "map_seed": 82,
+      "traffic_seed": 4052,
+      "config": "config/city-generalization/valid-start-v3/reserved-v3-2.json"
+    },
+    {
+      "map": "TXS",
+      "map_seed": 83,
+      "traffic_seed": 4053,
+      "config": "config/city-generalization/valid-start-v3/reserved-v3-3.json"
+    }
+  ],
+  "collection_cases": [
+    {
+      "id": "meridian-1052",
+      "config": "config/city-generalization/valid-start-v2/meridian-1052.json",
+      "traffic_seed": 1052,
+      "empty": false
+    },
+    {
+      "id": "meridian-1053",
+      "config": "config/city-generalization/valid-start-v2/meridian-1053.json",
+      "traffic_seed": 1053,
+      "empty": false
+    },
+    {
+      "id": "canal-a",
+      "config": "config/city-generalization/valid-start-v2/canal-a.json",
+      "traffic_seed": 2101,
+      "empty": false
+    },
+    {
+      "id": "canal-b",
+      "config": "config/city-generalization/valid-start-v2/canal-b.json",
+      "traffic_seed": 2102,
+      "empty": false
+    },
+    {
+      "id": "market-a",
+      "config": "config/city-generalization/valid-start-v2/market-a.json",
+      "traffic_seed": 2111,
+      "empty": false
+    },
+    {
+      "id": "market-b",
+      "config": "config/city-generalization/valid-start-v2/market-b.json",
+      "traffic_seed": 2112,
+      "empty": false
+    },
+    {
+      "id": "junction-a",
+      "config": "config/city-generalization/valid-start-v2/junction-a.json",
+      "traffic_seed": 2121,
+      "empty": false
+    },
+    {
+      "id": "junction-b",
+      "config": "config/city-generalization/valid-start-v2/junction-b.json",
+      "traffic_seed": 2122,
+      "empty": false
+    },
+    {
+      "id": "canal-alt",
+      "config": "config/city-generalization/valid-start-v2/canal-alt.json",
+      "traffic_seed": 2131,
+      "empty": false
+    },
+    {
+      "id": "market-alt",
+      "config": "config/city-generalization/valid-start-v2/market-alt.json",
+      "traffic_seed": 2141,
+      "empty": false
+    },
+    {
+      "id": "junction-alt",
+      "config": "config/city-generalization/valid-start-v2/junction-alt.json",
+      "traffic_seed": 2151,
+      "empty": false
+    },
+    {
+      "id": "validation-canal",
+      "config": "config/city-generalization/valid-start-v2/validation-canal.json",
+      "traffic_seed": 2201,
+      "empty": true
+    },
+    {
+      "id": "validation-market",
+      "config": "config/city-generalization/valid-start-v2/validation-market.json",
+      "traffic_seed": 2202,
+      "empty": true
+    },
+    {
+      "id": "validation-junction",
+      "config": "config/city-generalization/valid-start-v2/validation-junction.json",
+      "traffic_seed": 2203,
+      "empty": true
+    }
+  ],
+  "validation_routes_are_empty": false,
+  "replay": "Prior city corpus; explicitly linked and separately identified in manifests",
+  "model_architecture": "CityNavigationCNN",
+  "temporal_input_seconds": [
+    -0.4,
+    -0.2,
+    0
+  ],
+  "additional_collection_marker": "results/city-learning/generalization-v1/yield-collection-complete.json",
+  "training_device": "mps",
+  "device_selection_evidence": "results/city-learning/generalization-v1/device-benchmark-masked.json",
+  "regression_cases": [
+    {
+      "config": "config/city-generalization/valid-start-v2/meridian.json",
+      "traffic_seed": 30
+    }
+  ],
+  "stop_training_margin": 0.1,
+  "additional_validation_marker": "results/city-learning/generalization-v1/traffic-validation-complete.json",
+  "validation_traffic_seeds": [
+    2301,
+    2302,
+    2303
+  ],
+  "yield_sampling_boost": 8,
+  "navigation_aided": true,
+  "camera_only": false,
+  "rgb_history_seconds": [
+    -2,
+    -1,
+    -0.4,
+    -0.2,
+    0
+  ],
+  "navigation_history_features": 50,
+  "upgrade_evidence": [
+    "round1b-epoch20-dev-meridian1051",
+    "round1b-epoch20-dev-junction-empty"
+  ],
+  "previous_final_suite": {
+    "cases": [
+      {
+        "map": "XST",
+        "map_seed": 61,
+        "traffic_seed": 2051
+      },
+      {
+        "map": "XSXT",
+        "map_seed": 62,
+        "traffic_seed": 2052
+      },
+      {
+        "map": "TXS",
+        "map_seed": 63,
+        "traffic_seed": 2053
+      }
+    ],
+    "outcomes": "results/city-learning/generalization-v1/holdout-occupancy1-summary.json",
+    "now_development": true,
+    "reason": "One arrived and two native collisions on the frozen occupancy1 model"
+  },
+  "protocol_revision": "v3 expanded development; same valid-start generation and all native gates",
+  "scenario_generation": {
+    "ensure_clear_spawn": true,
+    "rule": "At reset only, relocate physically penetrating NPCs to the nearest free 10m slot on the same lane; retain every NPC, its type, speed and normal policy. No driving intervention or safety halo.",
+    "diagnostic": "results/city-learning/generalization-v1/raw-reset63-audit/audit.json",
+    "raw_failure_preserved": true
+  },
+  "development_order_note": "Same thirteen cases; new constant-command correction addresses route72 first",
+  "previous_final_suite_v2": {
+    "cases": [
+      {
+        "map": "XST",
+        "map_seed": 71,
+        "traffic_seed": 3051,
+        "config": "config/city-generalization/valid-start-v2/reserved-v2-1.json"
+      },
+      {
+        "map": "XSXT",
+        "map_seed": 72,
+        "traffic_seed": 3052,
+        "config": "config/city-generalization/valid-start-v2/reserved-v2-2.json"
+      },
+      {
+        "map": "TXS",
+        "map_seed": 73,
+        "traffic_seed": 3053,
+        "config": "config/city-generalization/valid-start-v2/reserved-v2-3.json"
+      }
+    ],
+    "outcomes": "results/city-learning/generalization-v1/holdout-retention2-epoch60-summary.json",
+    "now_development": true,
+    "reason": "Two arrivals and one genuine crossing collision with frozen retention2 CNN"
+  },
+  "training_upgrade": "Transfer compatible learned maneuver heads: forward/right from contextual model, left from visual model; shared encoder must be byte-identical; no route ID or traffic-state switch"
+}
