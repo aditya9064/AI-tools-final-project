@@ -1413,7 +1413,7 @@ html.nd-audience .slide footer nav,html.nd-audience #notes,html.nd-audience #nd-
 .gallery-12[data-class-route][data-step="9"] .og-g0,.gallery-12[data-class-route][data-step="10"] .og-g1,.gallery-12[data-class-route][data-step="11"] .og-g2{display:block}
 .gallery-12[data-class-route] .og-gates .og-foot{position:absolute;left:0;right:0;bottom:18px}
 @media(prefers-reduced-motion:no-preference){.gallery-12.active .gate-story div:not([hidden]){animation:og-fade .55s ease-out both}}
-</style></head><body><main id="frame"><div id="roadOpening" aria-label="Animated plan view of a simulated car following its recorded drive"><svg viewBox="0 0 790 620" role="img" aria-label="Car outline on a road, reconstructed from the selected CNN’s recorded trajectory">
+</style></head><body><div id="nd-screen-hint" role="status" hidden style="position:fixed;z-index:1000;bottom:1rem;left:1rem;padding:.7rem 1rem;background:#132737;color:white">Use your browser’s View menu to enter full screen.</div><main id="frame"><div id="roadOpening" aria-label="Animated plan view of a simulated car following its recorded drive"><svg viewBox="0 0 790 620" role="img" aria-label="Car outline on a road, reconstructed from the selected CNN’s recorded trajectory">
 <defs>
  <linearGradient id="trailInk" x2="0" y2="1"><stop stop-color="#52baff"/><stop offset="1" stop-color="#52baff" stop-opacity="0"/></linearGradient>
  <linearGradient id="sightInk" x2="0" y2="1"><stop stop-color="#55beff" stop-opacity=".015"/><stop offset="1" stop-color="#55beff" stop-opacity=".19"/></linearGradient>
@@ -1678,6 +1678,14 @@ const classPages = classPlan.map(slot => {
   scheduledSeconds += slot.seconds;
   return {...slot, page: slot.page - 1, start, end: scheduledSeconds};
 }).concat(fullPages.slice(appendixStart));
+// A hosted audience window loads this same deck and reconnects to its launcher.
+if (new URLSearchParams(location.search).get('view') === 'audience' && window.opener) {
+  try {
+    window.__ndHost = window.opener.ndConnectAudience?.(window);
+  } catch (error) {
+    if (error.name !== 'SecurityError') throw error;
+  }
+}
 let classMode = window.__ndHost ? window.__ndHost.classMode : new URLSearchParams(location.search).get('mode') === 'class';
 const routePages = () => classMode ? classPages : fullPages;
 const timecode = seconds => Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2,'0');
@@ -1747,6 +1755,21 @@ function advance(direction){
   render();
 }
 function toggleNotes(){pane.hidden=!pane.hidden;}
+async function toggleDeckFullscreen(){
+  const root=document.documentElement;
+  try {
+    if(document.fullscreenElement || document.webkitFullscreenElement){
+      await (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    }else{
+      await (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+    }
+  }catch{
+    const notice=document.getElementById('nd-screen-hint');
+    notice.hidden=false;
+    clearTimeout(toggleDeckFullscreen.timer);
+    toggleDeckFullscreen.timer=setTimeout(()=>notice.hidden=true,5000);
+  }
+}
 
 
 
@@ -1781,6 +1804,11 @@ document.querySelectorAll('[data-qa-show]').forEach(button=>button.addEventListe
 document.addEventListener('keydown',e=>{
  if(e.altKey || e.metaKey || e.ctrlKey)return;
  if(!window.__ndHost && audienceAlive() && e.key.toLowerCase()!=='p')return;
+ if(e.key.toLowerCase()==='f' && !e.target.closest('input,textarea,select,[contenteditable="true"]')){
+   e.preventDefault();
+   if(!e.repeat)toggleDeckFullscreen();
+   return;
+ }
  if(e.code==='Space' && /^(BUTTON|SUMMARY)$/.test(e.target.tagName))return;
  if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();advance(1);}
  else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();advance(-1);}
@@ -2319,6 +2347,7 @@ let room=null;
 function audienceAlive(){return room && !room.audience.closed;}
 function focusPrivate(fromWindow=window){
   if(!audienceAlive())return startPresentation();
+  if(!room.ready){room.privateWindow?.focus();return;}
   if(room.privateWindow && !room.privateWindow.closed){room.privateWindow.focus();return;}
   const extra=fromWindow.open('','_blank','popup=yes,width=1360,height=830,resizable=yes,scrollbars=yes');
   if(extra){usePrivateWindow(extra,false);return;}
@@ -2360,13 +2389,32 @@ function finishPresentation(){
   document.getElementById('nd-room').hidden=true;
   page=done.page;step=done.step;classMode=done.classMode;render();
 }
+function ndConnectAudience(source){
+  const current = room;
+  if (!current || current.audience !== source) return;
+  return {
+    page:current.page, step:current.step, classMode:current.classMode,
+    update:(p,s,m)=>{if(room===current){current.page=p;current.step=s;current.classMode=m;}},
+    privateView:source=>{if(room===current)focusPrivate(source);},
+    leave:()=>{if(room===current)finishPresentation();},
+    ready:()=>{
+      if(room!==current || current.ready)return;
+      current.ready=true;
+      if(current.privateWindow && !current.privateWindow.closed)usePrivateWindow(current.privateWindow,false);
+      else useEmbeddedPresenter();
+    }
+  };
+}
 function startPresentation(){
   if(window.__ndHost){
     window.__ndHost.privateView(window);
     return;
   }
   if(audienceAlive()){focusPrivate();return;}
-  const audience=window.open('','_blank','popup=yes,width=1280,height=760,resizable=yes,scrollbars=yes');
+  const hosted = location.protocol === 'https:' || location.protocol === 'http:';
+  const url = new URL(location.href);
+  url.searchParams.set('view','audience');
+  const audience=window.open(hosted ? url.href : '', '_blank','popup=yes,width=1280,height=760,resizable=yes,scrollbars=yes');
   if(!audience){
     const hint=document.getElementById('presenter-hint');hint.hidden=false;
     clearTimeout(startPresentation.hintTimer);startPresentation.hintTimer=setTimeout(()=>hint.hidden=true,8000);
@@ -2374,20 +2422,17 @@ function startPresentation(){
   }
   // Reserve both native windows while this keypress or click still has user activation.
   const privateWindow=window.open('','_blank','popup=yes,width=1360,height=830,resizable=yes,scrollbars=yes');
-  const current={audience,privateWindow:null,embedded:null,page,step,classMode};
+  const current={audience,privateWindow,embedded:null,ready:false,page,step,classMode};
   room=current;pane.hidden=true;document.getElementById('presenter-hint').hidden=true;
-  const snapshot='<!doctype html>'+document.documentElement.outerHTML;
-  audience.document.open();
-  audience.__ndHost={
-    page,step,classMode,
-    update:(p,s,m)=>{if(room===current){room.page=p;room.step=s;room.classMode=m;}},
-    privateView:source=>{if(room===current)focusPrivate(source);},
-    leave:()=>{if(room===current)finishPresentation();}
-  };
-  audience.document.write(snapshot);audience.document.close();
+  if(!hosted){
+    // Local files may have opaque origins. Copy the standalone deck into the opener's origin.
+    const snapshot='<!doctype html>'+document.documentElement.outerHTML;
+    audience.document.open();
+    audience.__ndHost=ndConnectAudience(audience);
+    audience.document.write(snapshot);audience.document.close();
+  }
   document.getElementById('nd-room').hidden=false;
   if(isRoadScene()){cancelAnimationFrame(rafRoad);rafRoad=0;previousTime=0;}
-  if(privateWindow)usePrivateWindow(privateWindow,false);else useEmbeddedPresenter();
 }
 document.getElementById('nd-focus-audience').onclick=()=>{if(audienceAlive())room.audience.focus();};
 document.getElementById('nd-focus-presenter').onclick=()=>focusPrivate();
@@ -2411,4 +2456,5 @@ if (!window.__ndHost && location.hash === '#why-gates') { page = slides.indexOf(
 if (!window.__ndHost && location.hash === '#mirrored-cnn') page = slides.indexOf(document.querySelector('.mr-lab'));
 if (!window.__ndHost && location.hash === '#metadrive') { page = slides.indexOf(document.querySelector('.gallery-1')); step = 2; }
 window.addEventListener('resize',size);size();selectRoute(classMode);
+window.__ndHost?.ready();
 </script></body></html>
