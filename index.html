@@ -1695,7 +1695,7 @@ const classPages = classPlan.map(slot => {
   scheduledSeconds += slot.seconds;
   return {...slot, page: slot.page - 1, start, end: scheduledSeconds};
 }).concat(fullPages.slice(appendixStart));
-let classMode = window.__ndHost ? window.__ndHost.classMode : true;
+let classMode = window.__ndHost ? window.__ndHost.classMode : new URLSearchParams(location.search).get('mode') !== 'full';
 const routePages = () => classMode ? classPages : fullPages;
 const timecode = seconds => Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2,'0');
 function targetTime(slot) {
