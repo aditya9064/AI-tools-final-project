@@ -1,6 +1,8 @@
 # City and traffic generalization
 
-**There is no qualified release.** The strongest completed candidate, Independent7 selected epoch 38, completed 12 of the then-13 development cases, then collided in the original known-route regression. Pixel10 final completed five required cases, but collided on two additional traffic checks. Both Continuous11 snapshots also collided on the regression. FullPixel12 trained both visual encoders and all three continuous traffic heads for 22.2 minutes; both saved candidates then collided on the first required drive. No training job is currently active. The suite now requires **15 development arrivals on one checkpoint**, followed by three untouched final cases. Live measurements and actual CNN recordings appear on the [experiment page](../results/city-learning/generalization-v1/progress.html). Assisted references never count as autonomous CNN passes.
+The report and diagnostic paths below are relative to the repository root after [restoring the research artifacts](github-artifacts.md).
+
+**There is no qualified release.** The strongest completed candidate, Independent7 selected epoch 38, completed 12 of the then-13 development cases, then collided in the original known-route regression. Pixel10 final completed five required cases, but collided on two additional traffic checks. Both Continuous11 snapshots also collided on the regression. FullPixel12 trained both visual encoders and all three continuous traffic heads for 22.2 minutes; both saved candidates then collided on the first required drive. No training job is currently active. The suite now requires **15 development arrivals on one checkpoint**, followed by three untouched final cases. Live measurements and actual CNN recordings appear on the experiment page (`results/city-learning/generalization-v1/progress.html`). Assisted references never count as autonomous CNN passes.
 
 ## Evaluation
 
@@ -10,7 +12,7 @@ Layouts 81–83 and traffic seeds 4051–4053 remain excluded from every trainin
 
 Native arrival occurs at the simulator destination boundary, near 98% route progress; this does not test parking. Seeded reruns can follow different trajectories. All claims concern recorded finite simulation trials.
 
-The opt-in valid-start generator repairs only physically touching or penetrating NPC bodies at reset, before the first controller observation. It moves the affected NPC to the nearest free 10-metre slot on the same lane, retaining every NPC, type, speed and normal policy. The ego is unchanged. There is no safety halo or subsequent driving intervention. The original raw layout 63 contained a truck penetrating the ego by 0.1275 metres before any action; zero throttle and full braking both collided at step one. Raw outcomes remain in the [reset diagnostic](../results/city-learning/generalization-v1/raw-reset63-audit/audit.json).
+The opt-in valid-start generator repairs only physically touching or penetrating NPC bodies at reset, before the first controller observation. It moves the affected NPC to the nearest free 10-metre slot on the same lane, retaining every NPC, type, speed and normal policy. The ego is unchanged. There is no safety halo or subsequent driving intervention. The original raw layout 63 contained a truck penetrating the ego by 0.1275 metres before any action; zero throttle and full braking both collided at step one. Raw outcomes remain in the reset diagnostic (`results/city-learning/generalization-v1/raw-reset63-audit/audit.json`).
 
 ## Learned controller
 
@@ -73,11 +75,11 @@ The known30 regression runs first from this round onward, followed by the same r
 
 FullPixel12 training loss fell from 0.418 to 0.132, while its recorded-validation missed-stop rate increased from 32.6% to 39.9%. The final trace still requested 12.1 km/h at the collision, with a near-zero stop probability. The final image shows a truck adjacent on the left, visible in the left camera. This does not determine collision responsibility or the correct earlier action, but motivates inspecting side-traffic supervision before another fit. No untouched final case was opened.
 
-The earlier final epoch 80 also passed an extra case 72 check. That does not cancel its city 71 failure or qualify Independent7. Every attempt remains recorded. The [prior method notes](../results/city-learning/generalization-v1/method-history-before-categorical6.md) preserve the fuller history, including unsuccessful visual fits, alternate objectives, source timings and former status snapshots.
+The earlier final epoch 80 also passed an extra case 72 check. That does not cancel its city 71 failure or qualify Independent7. Every attempt remains recorded. The prior method notes (`results/city-learning/generalization-v1/method-history-before-categorical6.md`) preserve the fuller history, including unsuccessful visual fits, alternate objectives, source timings and former status snapshots.
 
 ## Evidence and running a development drive
 
-Current experiment files: [training protocol](../results/city-learning/generalization-v1/camera-allpixel12/protocol.json) and [epoch measurements](../results/city-learning/generalization-v1/camera-allpixel12/history.json). No checkpoint is currently qualified. A final report is generated only after all required development and fresh cases pass, followed by source/data/checkpoint, control and video audits. The command below reproduces a development drive with an older, rejected checkpoint; it is not a qualified demonstration.
+Current experiment files: training protocol (`results/city-learning/generalization-v1/camera-allpixel12/protocol.json`) and epoch measurements (`results/city-learning/generalization-v1/camera-allpixel12/history.json`). No checkpoint is currently qualified. A final report is generated only after all required development and fresh cases pass, followed by source/data/checkpoint, control and video audits. The command below reproduces a development drive with an older, rejected checkpoint; it is not a qualified demonstration.
 
 From the project checkout, use a new output directory:
 

@@ -1,8 +1,6 @@
 # NeuroDrive model experiment 01
 
-Model implementation and training were authorized on November 27, 2026. The
-previous pause is lifted for this research milestone. Individual team ownership
-and final submission remain to be reviewed by the team.
+The final notebook builds four steering models from recorded MetaDrive demonstrations. It compares them against two constant baselines using one frozen route split. [Executed notebook](../deliverables/NeuroDrive-Final-Notebook.ipynb) · [Results by model](results.md)
 
 ## Research question and scope
 
@@ -10,12 +8,6 @@ Can a Random Forest, a CNN, and a CNN-LSTM predict an expert's normalized steeri
 command on held-out procedural routes? Does horizontal-reflection augmentation
 improve the same CNN? The output is a dimensionless MetaDrive steering command in
 [-1, 1], not a physical steering angle in degrees.
-
-This implementation uses locally recorded MetaDrive demonstrations. The older
-proposal names Udacity CH2 and offline-only prediction; reconcile that scope with
-the professor before submission. No Udacity data has been downloaded or used in
-this experiment. The professor's original assignment is not present in this
-checkout, so the submission checklist currently relies on the project notes.
 
 ## Fixed protocol
 
@@ -84,11 +76,7 @@ environment reproduction includes Mac-specific simulator dependencies; other
 platforms require separate verification. Seed control does not guarantee identical
 floating-point results across platforms or library versions.
 
-Existing completed results are explored in
-`notebooks/NeuroDrive_Model_Comparison.ipynb` and
-`results/model-v1/report/index.html`. The notebook displays saved results and
-contains an explicit optional retraining cell; its analysis execution does not
-silently refit models.
+The [final notebook](../deliverables/NeuroDrive-Final-Notebook.ipynb) includes the actual fitting cells and saved figures. The [reproduction guide](reproduce.md) explains how to run it from the research ZIP. The [earlier comparison notebook](../notebooks/NeuroDrive_Model_Comparison.ipynb) explores the archived score files and provides an optional retraining cell.
 
 ## Limitations and next experiments
 

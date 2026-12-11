@@ -1,8 +1,6 @@
-# GitHub project snapshot
+# Restore the research artifacts
 
-The `main` branch contains project source, configuration, tests, the comparison
-notebook, reports in `docs`, presentation authoring files, and the full and Week 14
-HTML presentations and Word writeup in `deliverables`.
+For the four-model course submission, start with the [final notebook](../deliverables/NeuroDrive-Final-Notebook.ipynb) and the [notebook reproduction guide](reproduce.md). The steps below restore the full November experiment snapshot, including the city extension.
 
 The release tagged `neurodrive-week14-2026-11-30` contains the complete local
 `data` and `results` snapshot, including trained model checkpoints, original

@@ -1,6 +1,8 @@
-# NeuroDrive project status
+# November engineering status log
 
-## Current milestone: trained steering-model comparison, November 27, 2026
+This dated record covers the simulator and benchmark milestones. See the [final project overview](../README.md) and [model results](results.md) for the submitted work.
+
+## Benchmark milestone: trained steering-model comparison, November 27, 2026
 
 Model preparation and training were explicitly authorized. Four trained approaches
 and two trivial references now have saved offline results in `results/model-v1/`.
@@ -27,9 +29,7 @@ left the road. Successful native arrival progress was 99.09% and 98.56%, with no
 detected crash/off-road event. All six outcomes and recorded comparisons are saved
 in `results/closed-loop-v1/` and the report. This is bounded simulation evidence.
 
-Individual model ownership remains unassigned. The stored proposal describes
-Udacity data; reconcile that scope with the implemented MetaDrive study before
-submission. Do not tune further against the frozen v1 test outcomes.
+The [final notebook](../deliverables/NeuroDrive-Final-Notebook.ipynb) records the model contributions. Do not tune further against the frozen v1 test outcomes.
 
 ## Historical foundation status before model work
 
@@ -37,9 +37,7 @@ The following records the earlier simulator/collection milestone. Its statements
 about absent models, pending splits and paused training are superseded by the
 current research update above. The detailed measurements remain historical evidence.
 
-The group has three members and has selected NeuroDrive. Individual model
-ownership is not yet finalized. Proposal preparation is deferred until requested.
-The original professor assignment has been reviewed.
+The following checklist records the initial planning stage.
 
 ### Implemented
 
@@ -48,7 +46,7 @@ The original professor assignment has been reviewed.
 - Bounded scripted vehicle/RGB-camera demo with exact frame checks.
 - Actor cleanup and world-settings restoration on normal and exceptional exits.
 - Tests using a fake CARLA API; these do not require a simulator.
-- Configuration and setup instructions in the repository README.
+- Configuration and setup instructions for the [legacy CARLA utilities](legacy-carla.md).
 - MetaDrive expert collector with pre-action image/steering labels.
 - Shared CPU BGR-to-RGB conversion and disabled visual navigation aids.
 - Offline episode validation, image checksums and descriptive data-quality reports.
@@ -144,9 +142,9 @@ This is a rule-based reference check using lidar/world state. It does not establ
 camera-only obstacle recognition, learned braking, or performance across scenarios.
 The test records are not added to the behavioral-cloning dataset.
 
-## Phased checklist
+## Historical planning checklist
 
-- [x] Review original assignment and confirm a three-member group.
+- [x] Review the original assignment.
 - [x] Establish isolated Mac Python development environment.
 - [x] Implement initial connection and scripted camera smoke-test logic.
 - [x] Complete post-format local validation.
@@ -178,7 +176,7 @@ Deadlines are Friday Week 11 (proposal), start of Week 14 lab (check-in), Week 1
 lab (presentation), and Friday Week 15 (notebook). Actual calendar dates still
 need to be confirmed. All materials are submitted to Canvas.
 
-## Next collaborative step
+## Next steps recorded at the November milestone
 
 Before model work, agree on evaluation/speed policy boundaries and collect additional
 distinct layouts for grouped partitions. Additional obstacle scenarios and moving
